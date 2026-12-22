@@ -1,6 +1,39 @@
 <!DOCTYPE html>
-<html lang="th"><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/f16825b4-11ed-4d19-b15a-18d1a572d40a.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/247870f1-864e-4e47-b5c1-fc8c6ff3f14d.js"};</script>
+<html lang="th"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/f16825b4-11ed-4d19-b15a-18d1a572d40a.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/247870f1-864e-4e47-b5c1-fc8c6ff3f14d.js"};</script>
 <script src="config.js"></script>
+<script>
+/* Safety net: remembers the last errors on this device only (never sent anywhere) and, if the page keeps failing or never starts,
+   shows a small repair bar. "Refresh app files" clears the offline cache only: progress, notes and coins are NOT touched. */
+(function () {
+  var log = [], hits = [], bar = null;
+  function rec(m) { try { log.push(new Date().toISOString().slice(11, 19) + ' ' + String(m).slice(0, 260)); if (log.length > 25) log.shift(); } catch (e) {} }
+  window.__stnLog = function () { return log.join('\n'); };
+  function ignore(m) { return /ResizeObserver loop|^Script error\.?$/i.test(String(m || '')); }
+  function hide() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
+  function btn(label, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; b.style.cssText = 'min-height:40px;padding:0 14px;margin:4px 6px 0 0;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 14px/1 system-ui,sans-serif;cursor:pointer'; return b; }
+  function show() {
+    if (bar || !document.body) return;
+    bar = document.createElement('div'); bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483000;padding:12px 14px;border-radius:16px;background:#141a4a;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 30px rgba(0,0,0,.5);font:500 14px/1.4 system-ui,sans-serif';
+    var t = document.createElement('div'); t.textContent = 'มีบางอย่างไม่ทำงาน · Something is not working. ความคืบหน้าของคุณยังอยู่ · Your progress is safe.'; bar.appendChild(t);
+    bar.appendChild(btn('โหลดใหม่ · Reload', function () { location.reload(); }));
+    bar.appendChild(btn('รีเฟรชไฟล์แอป · Refresh app files', function () {
+      var done = function () { location.reload(); };
+      try { (navigator.serviceWorker ? navigator.serviceWorker.getRegistrations() : Promise.resolve([])).then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }).then(function () { return window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0; }).then(done, done); } catch (e) { done(); }
+    }));
+    bar.appendChild(btn('คัดลอกรายงาน · Copy report', function () { try { navigator.clipboard.writeText(navigator.userAgent + '\n' + window.__stnLog()); } catch (e) {} }));
+    bar.appendChild(btn('✕', hide));
+    document.body.appendChild(bar);
+  }
+  function bump() { var t = Date.now(); hits.push(t); hits = hits.filter(function (x) { return t - x < 10000; }); if (hits.length >= 3) show(); }
+  window.addEventListener('error', function (e) { if (e.target && e.target !== window) return; if (ignore(e.message)) return; rec((e.message || 'error') + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno); bump(); });
+  window.addEventListener('unhandledrejection', function (e) { var m = e && e.reason && (e.reason.message || e.reason); if (ignore(m)) return; rec('promise: ' + m); bump(); });
+  setTimeout(function () { if (!document.querySelector('[data-tab]')) { rec('app did not start within 15s'); show(); } }, 15000);
+  setInterval(function () { if (bar && document.querySelector('[data-tab]') && !hits.length) hide(); }, 4000);
+  var once = function () { window.removeEventListener('pointerdown', once); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} };
+  window.addEventListener('pointerdown', once);
+})();
+</script>
 <script>
 /* Online accounts (Supabase). Easiest: edit config.js instead of this file. Fill in both values to turn on sign-in and the server wallet.
    Supabase > Project Settings > API: "Project URL" and the "anon public" key. Steps: supabase/PLAYBOOK-TH.md
@@ -2571,7 +2604,8 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div class="acx-grid"><sc-for list="{{dt.items}}" as="it" hint-placeholder-count="6"><div class="acx-stat"><b>{{it.v}}</b><small>{{it.k}}</small></div></sc-for></div>
 <div class="acx-h">{{dt.getTitle}}</div>
 <div class="acx-p">{{dt.getNote}}</div>
-<div class="acx-btns"><button type="button" class="acx-b main" sc-camel-on-click="{{ dt.download }}">{{dt.dlLabel}}</button><button type="button" class="acx-b" sc-camel-on-click="{{ dt.copy }}">{{dt.copyLabel}}</button></div>
+<div class="acx-btns"><button type="button" class="acx-b main" sc-camel-on-click="{{ dt.download }}">{{dt.dlLabel}}</button><button type="button" class="acx-b" sc-camel-on-click="{{ dt.copy }}">{{dt.copyLabel}}</button><button type="button" class="acx-b" sc-camel-on-click="{{ dt.pick }}">{{dt.pickLabel}}</button></div>
+<div class="acx-p">{{dt.importNote}}</div>
 <div class="acx-h">{{dt.statTitle}}</div><div class="acx-p">{{dt.statNote}}</div><div class="acx-btns"><button type="button" class="acx-b" sc-camel-on-click="{{ dt.statTog }}">{{dt.statBtn}}</button></div>
 <div class="acx-h">{{dt.delTitle}}</div>
 <div class="acx-p">{{dt.delNote}}</div>
@@ -4318,7 +4352,8 @@ const o = JSON.parse(localStorage.getItem('stn_core_v1') || 'null');
 if (!o) return;
 this._coreAt = o.at || ''; this._coreUid = o.uid || '';
 const p = {};
-['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today', 'wallet'].forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
+const cl0 = !!this.cloudCfg();
+['guideSeen', 'best', 'calm', 'sound', 'theme', 'username', 'gMode', 'gView', 'pro', 'today', 'wallet'].filter((k) => !(cl0 && (k === 'pro' || k === 'wallet'))).forEach((k) => { if (o[k] !== undefined && o[k] !== null) p[k] = o[k]; });
 if (o.langSet && o.lang) { p.lang = o.lang; p.langSet = true; p.guideLang = o.lang; }
 if (o.learn) p.learn = Object.assign({}, this.state.learn, o.learn);
 this.setState(p);
@@ -4992,7 +5027,7 @@ proCta: L('ดู Plus', 'See Plus'),
 proOpen: () => { this.sfx('tap'); this.setState({ topup: Object.assign({}, this.state.topup, { open: true }) }); },
 proBtn: pro ? L('Pro เปิดอยู่ (ทดลอง) · ปิด', 'Pro is on (demo) · turn off') : L('ลอง Pro ฟรี (โหมดทดลอง)', 'Try Pro free (demo)'),
 proBtnStyle: pro ? 'cursor:pointer;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#FFC83D,#FF8A5C);border:0;color:#2a1000;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:16px;box-shadow:0 5px 0 rgba(0,0,0,0.3)',
-proToggle: () => { const on = !this.isPro(); this.sfx(on ? 'win' : 'tap'); this.setState({ pro: { on: on, since: on ? new Date().toISOString() : '' } }); },
+proToggle: () => { if (this.cloudCfg()) return; const on = !this.isPro(); this.sfx(on ? 'win' : 'tap'); this.setState({ pro: { on: on, since: on ? new Date().toISOString() : '' } }); },
 proDemo: L('โหมดทดลอง: ยังไม่ตัดเงินจริง เปิด/ปิดได้ตลอด', 'Demo mode: no real charge. Turn it on or off any time.')
 };
 }
@@ -8692,6 +8727,8 @@ items: [[L('โน้ต', 'Notes'), n(S.notes)], [L('ข้อที่ผิ�
 getTitle: L('ขอรับสำเนาข้อมูล', 'Get a copy'), getNote: L('ไฟล์ JSON ที่มีทุกอย่างที่เว็บเก็บไว้ในเครื่องนี้ (ไม่รวมรหัสเข้าสู่ระบบ)', 'A JSON file with everything this site keeps on this device (sign-in tokens left out).'),
 dlLabel: L('ดาวน์โหลดไฟล์', 'Download file'), copyLabel: L('คัดลอกข้อความ', 'Copy as text'),
 download: () => this.dataExport(true), copy: () => this.dataExport(false),
+pickLabel: L('นำเข้าไฟล์สำรอง', 'Import backup'), pick: () => this.dataImportPick(),
+importNote: L('เปลี่ยนเครื่องหรือเผลอล้างข้อมูล? เลือกไฟล์ที่ดาวน์โหลดไว้ ระบบจะกู้โน้ต คำศัพท์ ข้อที่ผิด และความคืบหน้ากลับมา (ไม่กู้ Plus และยอดเงิน เพราะต้องมาจากเซิร์ฟเวอร์)', 'New device or cleared your data? Pick the file you downloaded. Notes, words, mistakes and progress come back (Plus and wallet balance are not restored: they must come from the server).'),
 statTitle: L('สถิติแบบไม่ระบุตัวตน', 'Anonymous stats'), statNote: L('ช่วยให้เราเห็นว่าส่วนไหนใช้ยาก โดยนับแค่ "หน้าที่เปิด" และ "ปุ่มสำคัญ" ไม่เก็บชื่อ อีเมล ไอพี หรือข้อความที่คุณพิมพ์ ปิดเมื่อไหร่ก็ได้ (ปิดไว้เป็นค่าเริ่มต้น)', 'Helps us see what is hard to use. We only count pages opened and key buttons: no name, email, IP or anything you type. Off by default; switch it off any time.'), statBtn: S.stats ? L('✓ เปิดอยู่ · แตะเพื่อปิด', '✓ On · tap to turn off') : L('เปิดสถิติแบบไม่ระบุตัวตน', 'Turn on anonymous stats'), statTog: () => this.statsToggle(),
 delTitle: L('ลบข้อมูลในเครื่องนี้', 'Delete data on this device'),
 delNote: L('ลบความคืบหน้า โน้ต คำศัพท์ เหรียญในเครื่อง รูปโปรไฟล์ และการตั้งค่าทั้งหมด แล้วเริ่มใหม่ ', 'Removes progress, notes, words, device coins, your photo and all settings, then starts fresh. ') + (cu ? L('บัญชีออนไลน์จะถูกออกจากระบบ แต่ยังไม่ถูกลบ', 'You will be signed out; the online account itself is not deleted.') : ''),
@@ -8764,6 +8801,44 @@ return;
 }
 try { const p = navigator.clipboard && navigator.clipboard.writeText(txt); if (p && p.then) p.then(() => this.setState({ dataMsg: L('คัดลอกแล้ว วางเก็บในโน้ตหรืออีเมลได้เลย', 'Copied. Paste it into a note or email to keep it.') }), () => this.setState({ dataMsg: L('คัดลอกไม่สำเร็จ', 'Could not copy') })); else throw 0; }
 catch (x) { this.setState({ dataMsg: L('คัดลอกไม่สำเร็จ', 'Could not copy') }); }
+}
+dataImportPick() {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+this.sfx('tap');
+try {
+const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+i.onchange = () => {
+const f = i.files && i.files[0]; if (!f) return;
+if (f.size > 3000000) { this.setState({ dataMsg: L('ไฟล์ใหญ่เกินไป', 'That file is too large') }); return; }
+const r = new FileReader(); r.onload = () => this.dataImport(String(r.result || '')); r.onerror = () => this.setState({ dataMsg: L('อ่านไฟล์ไม่ได้', 'Could not read the file') }); r.readAsText(f);
+};
+i.click();
+} catch (x) { this.setState({ dataMsg: L('เลือกไฟล์ไม่ได้ในหน้านี้', 'File picking is blocked here') }); }
+}
+dataImport(txt) {
+const en = this.state.lang === 'en', L = (a, b) => (en ? b : a);
+let o = null; try { o = JSON.parse(txt); } catch (x) {}
+if (!o || o.app !== 'The Study Night' || !o.data || typeof o.data !== 'object') { this.setState({ dataMsg: L('นี่ไม่ใช่ไฟล์สำรองของ The Study Night', 'This is not a Study Night backup file') }); return; }
+const OK = ['stn_core_v1', 'stn_pack_v1', 'stn_flame_v1', 'stn_avatar_v1', 'stn_manifest_v1', 'stn_manifest_n', 'stn_city_v1', 'stn_chat_v1', 'stn_mfweek_v1'];
+const out = {}; let n = 0;
+OK.forEach((k) => {
+let v = o.data[k]; if (v === undefined || v === null) return;
+if (k === 'stn_core_v1') { if (typeof v !== 'object' || Array.isArray(v)) return; v = Object.assign({}, v); delete v.pro; delete v.wallet; v.uid = this._auth && this._auth.user ? this._auth.user.id : ''; v.at = new Date().toISOString(); }
+else if (k === 'stn_avatar_v1') { if (!(typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(v) && v.length < 700000)) return; }
+else if (k === 'stn_manifest_n' || k === 'stn_mfweek_v1') { if (typeof v !== 'string' && typeof v !== 'number') return; }
+else if (typeof v !== 'object') return;
+const s = typeof v === 'string' ? v : JSON.stringify(v);
+if (s.length > 1500000) return;
+out[k] = s; n++;
+});
+if (!n) { this.setState({ dataMsg: L('ไม่พบข้อมูลที่กู้คืนได้ในไฟล์นี้', 'Nothing restorable was found in this file') }); return; }
+let go = true; try { go = window.confirm(L('กู้คืนข้อมูลจากไฟล์นี้? ข้อมูลที่ซ้ำกับในเครื่องจะถูกเขียนทับ', 'Restore from this file? Matching data on this device will be overwritten.')); } catch (x) {}
+if (!go) return;
+this._wiped = true; this._coreReady = false; clearTimeout(this._csT); clearTimeout(this._cpT);
+try { Object.keys(out).forEach((k) => localStorage.setItem(k, out[k])); }
+catch (x) { this._wiped = false; this._coreReady = true; this.setState({ dataMsg: L('พื้นที่เก็บข้อมูลในเครื่องเต็ม กู้คืนไม่สำเร็จ', 'Device storage is full: could not restore') }); return; }
+this.sfx('win'); this.setState({ dataMsg: L('กู้คืนแล้ว กำลังโหลดใหม่…', 'Restored. Reloading…') });
+setTimeout(() => { try { location.reload(); } catch (x) {} }, 600);
 }
 dataWipe() {
 this._wiped = true; this._coreReady = false;
