@@ -3721,7 +3721,7 @@ if ((c.friends || []).some((f) => f.code === code)) { this.cityPut({ msg: en ? '
 this.sfx('ok');
 if (this.cityOnline()) {
 this.cityPut({ busy: true, msg: '' });
-try { await this.rpc('city_add_friend', { p_code: code }); this.cityPut({ input: '', busy: false, msg: en ? 'Friend added!' : 'เพิ่มเพื่อนแล้ว!' }); this.citySync(); }
+try { const okf = await this.rpc('city_add_friend', { p_code: code }); if (okf === false) throw new Error('nf'); this.cityPut({ input: '', busy: false, msg: en ? 'Friend added!' : 'เพิ่มเพื่อนแล้ว!' }); this.citySync(); }
 catch (e) { this.cityPut({ busy: false, msg: en ? 'Could not find that code.' : 'ไม่พบโค้ดนี้ ลองตรวจตัวอักษรอีกที' }); }
 return;
 }
