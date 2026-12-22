@@ -1062,6 +1062,19 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .homecoverw{border-radius:22px;overflow:hidden;border:1px solid rgba(255,226,160,.35);box-shadow:0 14px 34px -14px rgba(0,0,0,.7);line-height:0}
 .homecover{width:100%;height:132px;display:block}
 @media (min-width:700px){.homecover{height:230px}}
+
+/* unified theme v1: one surface, one radius, one heading scale */
+:root{--u-card:linear-gradient(165deg,#181c4c,#12153a);--u-bd:1px solid rgba(255,255,255,.13);--u-r:20px;--u-sh:0 14px 30px -18px rgba(0,0,0,.8);--u-gold:#f4c76b}
+[data-tab] .dayplan,[data-tab] .tmcard,[data-tab] .cd{background:var(--u-card)!important;border:var(--u-bd)!important;border-radius:var(--u-r)!important;box-shadow:var(--u-sh)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-tab] .cd{border-radius:18px!important;border-color:rgba(244,199,107,.35)!important}
+[data-tab] .dp-item{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important}
+[data-tab] .dp-pro{border-radius:var(--u-r)!important;border:1px solid rgba(244,199,107,.5)!important}
+[data-tab] .gtab,[data-tab] .gtab.on{border-width:1.5px!important;border-radius:var(--u-r)!important;border-color:rgba(255,255,255,.16)!important;box-shadow:var(--u-sh)!important}
+[data-tab] .gtab.on{border-color:var(--u-gold)!important}
+[data-tab] .bk.bk-sv{border:var(--u-bd)!important;border-radius:var(--u-r)!important;box-shadow:var(--u-sh)!important}
+[data-tab] h1:not(.mft){font-size:30px!important;line-height:1.2!important;text-shadow:none!important;letter-spacing:0}
+[data-tab] h2{font-size:24px!important;line-height:1.25!important;letter-spacing:0}
+[data-tab] .homegrid h1{font-size:44px!important;text-shadow:none!important}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
