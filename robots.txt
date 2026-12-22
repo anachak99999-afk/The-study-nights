@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /supabase/
+Disallow: /tools/
+Disallow: /docs/
+# After you set the real domain, uncomment and fix this line:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

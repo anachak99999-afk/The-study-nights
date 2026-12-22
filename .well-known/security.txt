@@ -1,0 +1,5 @@
+Contact: https://line.me/ti/p/_8k_4ocnW5
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: th, en
+Policy: https://YOUR-DOMAIN/#privacy
+# Report vulnerabilities privately via LINE first. Please do not publish details before we have had time to fix them.
