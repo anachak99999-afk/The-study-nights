@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="th"><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/f16825b4-11ed-4d19-b15a-18d1a572d40a.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/247870f1-864e-4e47-b5c1-fc8c6ff3f14d.js"};</script>
+<script src="config.js"></script>
 <script>
-/* Online accounts (Supabase). Fill in both values to turn on sign-in and the server wallet.
-   Supabase > Project Settings > API: "Project URL" and the "anon public" key. Steps: supabase/SETUP-TH.md
+/* Online accounts (Supabase). Easiest: edit config.js instead of this file. Fill in both values to turn on sign-in and the server wallet.
+   Supabase > Project Settings > API: "Project URL" and the "anon public" key. Steps: supabase/PLAYBOOK-TH.md
    Left empty, the site runs in device-only demo mode. */
 window.STN_CLOUD = window.STN_CLOUD || { url: '', key: '' };
 /* Where top-ups are paid. pp29 is the PromptPay merchant field (tag 29) read from the owner's
@@ -1075,6 +1076,8 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 [data-tab] h1:not(.mft){font-size:30px!important;line-height:1.2!important;text-shadow:none!important;letter-spacing:0}
 [data-tab] h2{font-size:24px!important;line-height:1.25!important;letter-spacing:0}
 [data-tab] .homegrid h1{font-size:44px!important;text-shadow:none!important}
+.rvhome.rvhome-calm{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.2);box-shadow:none;animation:none}
+.rvhome.rvhome-calm .rvh-ic{background:rgba(255,255,255,.12);width:42px;height:42px}.rvhome.rvhome-calm .rvh-tx b{font-size:16px}.rvhome.rvhome-calm .rvh-tx small{color:#b9bde0}
 </style>
 </helmet>
 <div data-tab="{{tabName}}" data-screen="{{screenKey}}" style="{{rootStyle}}" data-canvas-width="1280" data-canvas-height="2500" data-document-role="page" data-label="Home">
@@ -1234,24 +1237,6 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ nt.dueAny }}" hint-placeholder-val="{{ false }}"><div style="max-width:960px;margin:0 auto;box-sizing:border-box;padding:14px 24px 0"><button type="button" sc-camel-on-click="{{ nt.goReview }}" style="cursor:pointer;width:100%;text-align:left;min-height:52px;padding:0 20px;border-radius:18px;border:1px solid rgba(255,200,61,0.6);background:rgba(255,200,61,0.12);color:#FFE6A3;font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px">{{nt.dueText}} →</button></div></sc-if>
 <div class="homegrid"><div class="homehero" style="display:flex;flex-direction:column;gap:20px">
-<div class="homecoverw"><svg class="homecover" viewBox="0 0 720 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Study Night" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="cvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2672"/><stop offset=".6" stop-color="#3b2a86"/><stop offset="1" stop-color="#7a3f9c"/></linearGradient>
-<linearGradient id="cvmoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2b64d"/></linearGradient>
-<radialGradient id="cvglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe8a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe8a8" stop-opacity="0"/></radialGradient>
-<linearGradient id="cvpl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9defa"/></linearGradient>
-<linearGradient id="cvpr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e6e9ff"/></linearGradient>
-</defs>
-<rect width="720" height="230" fill="url(#cvsky)"/>
-<g fill="#fff"><circle cx="60" cy="40" r="2"/><circle cx="130" cy="90" r="1.5"/><circle cx="210" cy="30" r="2.2"/><circle cx="290" cy="70" r="1.5"/><circle cx="360" cy="24" r="2"/><circle cx="430" cy="60" r="1.4"/><circle cx="520" cy="34" r="2"/><circle cx="660" cy="80" r="1.8"/><circle cx="600" cy="20" r="1.4"/><circle cx="30" cy="120" r="1.4"/><circle cx="250" cy="120" r="1.2"/></g>
-<path d="M118 56l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#8ee3b5"/><path d="M470 100l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/>
-<path d="M300 40l70 14" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".0"/>
-<circle cx="560" cy="96" r="100" fill="url(#cvglow)"/>
-<path d="M580 28a74 74 0 1 0 0 136a60 60 0 1 1 0-136z" fill="url(#cvmoon)"/>
-<path d="M0 190c70-30 130-34 200-14s130 22 200-6 180-34 320 10v50H0z" fill="#22225e"/>
-<path d="M0 210c90-22 170-18 260 0s170 14 260-6 140-10 200 4v22H0z" fill="#161845"/>
-<g transform="translate(300 118)"><path d="M0 40c40-14 78-6 100 16v56c-22-22-60-30-100-16z" fill="url(#cvpl)"/><path d="M200 40c-40-14-78-6-100 16v56c22-22 60-30 100-16z" fill="url(#cvpr)"/><path d="M100 56v56" stroke="#1c2a78" stroke-width="3" stroke-linecap="round"/><path d="M18 62c22-3 46 0 70 10M18 80c22-3 46 0 70 10M182 62c-22-3-46 0-70 10M182 80c-22-3-46 0-70 10" stroke="#8a93d8" stroke-width="3" stroke-linecap="round" fill="none"/></g>
-</svg></div>
 <div class="hero-meta"><span>{{todayText}}</span><span><i class="dot" aria-hidden="true"></i>{{theme.greet}}</span></div>
 <h1 style="margin:0;font-family:var(--f-disp);font-weight:800;font-size:52px;line-height:1.35;letter-spacing:0;text-wrap:balance">{{hx.welcome}}<br><span class="hero-glow">The Study Night</span></h1>
 <div class="hero-tags"><span>{{hx.c1}}</span><span>{{hx.c2}}</span><span>{{hx.c3}}</span></div>
@@ -1264,6 +1249,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div class="dp-head"><div><div class="dp-title">{{dy.title}}</div><div class="dp-sub">{{dy.sub}}</div></div><div class="dp-right"><span class="dp-flame"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2.5 1.5 2.5C10.5 9 11 6 12 3z"></path></svg> {{dy.flame}}</span><button type="button" sc-camel-on-click="{{ dy.checkin }}" style="{{dy.ciStyle}}">{{dy.ciLabel}}</button></div></div>
 <div class="dp-prog"><div class="dp-bar"><div style="{{dy.barStyle}}"></div></div><span class="dp-count">{{dy.count}}</span></div>
 <div class="dp-grid"><sc-for list="{{dy.items}}" as="di" hint-placeholder-count="4"><button type="button" class="{{di.cls}}" sc-camel-on-click="{{ di.go }}"><span class="dp-ic"><svg width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{di.d}}"></path></svg></span><span class="dp-tx"><span class="dp-it">{{di.title}}</span><span class="dp-is">{{di.sub}}</span></span><span class="dp-go">{{di.mark}}</span></button></sc-for></div>
+<sc-if value="{{ rvv.noDue }}" hint-placeholder-val="{{ false }}"><button type="button" class="rvhome rvhome-calm" sc-camel-on-click="{{ rvv.cardGo }}"><span class="rvh-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19zM12 10v4.5M12 17.2v.3"></path></svg></span><span class="rvh-tx"><b>{{rvv.calmTitle}}</b><small>{{rvv.calmSub}}</small></span></button></sc-if>
 <sc-if value="{{ rvv.hasDue }}" hint-placeholder-val="{{ false }}"><button type="button" class="rvhome" sc-camel-on-click="{{ rvv.cardGo }}"><span class="rvh-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19zM12 10v4.5M12 17.2v.3"></path></svg></span><span class="rvh-tx"><b>{{rvv.cardTitle}}</b><small>{{rvv.cardSub}}</small></span><span class="rvh-n">{{rvv.dueN}}</span></button></sc-if>
 <div class="dp-chk cn-box"><div class="dp-chk-h"><b><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>{{dy.chkTitle}}</b><span class="cn-cnt">{{missionDoneText}}</span></div>
 <div class="cn-row"><sc-for list="{{missions}}" as="m" hint-placeholder-count="4"><button type="button" class="{{m.cls}}" sc-camel-on-click="{{ m.go }}"><span class="cn-node"><svg class="cn-st" width="26" height="26" sc-camel-view-box="0 0 24 24" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.4 6.7L12 17.5 5.9 20.9l1.4-6.7-5-4.7 6.8-.8z"></path></svg></span><span class="cn-lb">{{m.short}}</span><span class="cn-sub">{{m.label}}</span></button></sc-for></div>
@@ -3647,7 +3633,7 @@ const due = rv.filter((x) => x.due <= today); const dueN = due.length;
 const sorted = rv.slice().sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
 const btn = (label, sub, n, hot) => ({ label: label, sub: sub, cls: 'rvp' + (hot ? ' rvp-hot' : ''), go: () => this.rvStart(n) });
 const out = {
-dueN: dueN, hasDue: dueN > 0, hasAny: rv.length > 0, isEmpty: rv.length === 0,
+dueN: dueN, hasDue: dueN > 0, noDue: dueN === 0, calmTitle: L('ทบทวนข้อที่ผิด', 'Review your mistakes'), calmSub: rv.length ? L(rv.length + ' ข้อในสมุด · ยังไม่ถึงรอบทวน', rv.length + ' in the book · none due yet') : L('ยังไม่มีข้อ · ข้อที่ผิดหรือกด “อยากทวน” จะมารวมที่นี่', 'Nothing yet · wrong answers and “Review this one” collect here'), hasAny: rv.length > 0, isEmpty: rv.length === 0,
 cardTitle: L('ทำข้อที่ผิด', 'Redo your mistakes'),
 cardSub: L(dueN + ' ข้อรอทบทวนวันนี้ · กดเข้าไปทำเลย', dueN + (dueN === 1 ? ' question is' : ' questions are') + ' due today · tap to start'),
 cardGo: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'mist', rvRun: null }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} },
