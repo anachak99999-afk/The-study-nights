@@ -4,4 +4,4 @@ Disallow: /supabase/
 Disallow: /tools/
 Disallow: /docs/
 # After you set the real domain, uncomment and fix this line:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+# Sitemap: https://anachak99999-afk.github.io/The-studynight/sitemap.xml
