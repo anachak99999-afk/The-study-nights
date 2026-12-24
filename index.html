@@ -1110,6 +1110,20 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 [data-tab] h1:not(.mft){font-size:30px!important;line-height:1.2!important;text-shadow:none!important;letter-spacing:0}
 [data-tab] h2{font-size:24px!important;line-height:1.25!important;letter-spacing:0}
 [data-tab] .homegrid h1{font-size:44px!important;text-shadow:none!important}
+/* garage-hud v1: night-drive dashboard over the space theme (restrained: one cyan, one amber, thin lines) */
+:root{--g-cy:#35e0ff;--g-am:#ff7a1a;--g-red:#ff3b30}
+[data-tab] .dayplan{background:linear-gradient(var(--g-cy),var(--g-cy)) 12px 10px/16px 1.5px no-repeat,linear-gradient(var(--g-cy),var(--g-cy)) 12px 10px/1.5px 16px no-repeat,linear-gradient(var(--g-cy),var(--g-cy)) calc(100% - 12px) calc(100% - 10px)/16px 1.5px no-repeat,linear-gradient(var(--g-cy),var(--g-cy)) calc(100% - 12px) calc(100% - 10px)/1.5px 16px no-repeat,repeating-linear-gradient(-45deg,var(--g-am) 0 7px,#0a0d2c 7px 14px) 0 0/100% 3px no-repeat,var(--u-card)!important;box-shadow:var(--u-sh),0 22px 44px -28px rgba(53,224,255,.6)!important;border-color:rgba(53,224,255,.28)!important}
+[data-tab] .tmcard{border-color:rgba(53,224,255,.22)!important;box-shadow:var(--u-sh),0 18px 40px -30px rgba(53,224,255,.5)!important}
+.dp-bar{position:relative;height:14px!important;border-radius:4px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(53,224,255,.3)}
+.dp-bar>div{background-image:linear-gradient(90deg,var(--g-cy),var(--g-am) 75%,var(--g-red))!important;background-size:100% 100%!important;animation:none!important;border-radius:3px!important;box-shadow:0 0 14px rgba(53,224,255,.45)!important}
+.dp-bar::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(8,10,40,.95) calc(10% - 2px) 10%)}
+.dp-count,.dp-flame{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.dp-count{color:var(--g-cy);text-shadow:0 0 10px rgba(53,224,255,.55)}
+.dp-flame{background:rgba(255,122,26,.12)!important;border-color:rgba(255,122,26,.55)!important;border-radius:6px!important}
+.dp-claim{background:linear-gradient(135deg,#ff9a1f,#ff5a1f)!important;box-shadow:0 0 22px rgba(255,122,26,.5),0 5px 0 rgba(0,0,0,.3)!important}
+.hero-glow{display:inline-block;font-style:italic;transform:skewX(-7deg);padding-right:.12em}
+@media (prefers-reduced-motion:reduce){.hero-glow{transform:none}}
+
 .rvhome.rvhome-calm{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.2);box-shadow:none;animation:none}
 .rvhome.rvhome-calm .rvh-ic{background:rgba(255,255,255,.12);width:42px;height:42px}.rvhome.rvhome-calm .rvh-tx b{font-size:16px}.rvhome.rvhome-calm .rvh-tx small{color:#b9bde0}
 </style>
@@ -3668,7 +3682,7 @@ const due = rv.filter((x) => x.due <= today); const dueN = due.length;
 const sorted = rv.slice().sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
 const btn = (label, sub, n, hot) => ({ label: label, sub: sub, cls: 'rvp' + (hot ? ' rvp-hot' : ''), go: () => this.rvStart(n) });
 const out = {
-dueN: dueN, hasDue: dueN > 0, noDue: dueN === 0, calmTitle: L('ทบทวนข้อที่ผิด', 'Review your mistakes'), calmSub: rv.length ? L(rv.length + ' ข้อในสมุด · ยังไม่ถึงรอบทวน', rv.length + ' in the book · none due yet') : L('ยังไม่มีข้อ · ข้อที่ผิดหรือกด “อยากทวน” จะมารวมที่นี่', 'Nothing yet · wrong answers and “Review this one” collect here'), hasAny: rv.length > 0, isEmpty: rv.length === 0,
+dueN: dueN, hasDue: dueN > 0, noDue: dueN === 0, calmTitle: L('ซ่อมข้อที่พัง', 'Fix what broke'), calmSub: rv.length ? L(rv.length + ' ข้อในสมุด · ยังไม่ถึงรอบทวน', rv.length + ' in the book · none due yet') : L('ยังไม่มีข้อพัง · ข้อที่ตอบผิดหรือกด “อยากทวน” จะเข้าอู่ที่นี่', 'Nothing in the garage yet · wrong answers and “Review this one” land here'), hasAny: rv.length > 0, isEmpty: rv.length === 0,
 cardTitle: L('ทำข้อที่ผิด', 'Redo your mistakes'),
 cardSub: L(dueN + ' ข้อรอทบทวนวันนี้ · กดเข้าไปทำเลย', dueN + (dueN === 1 ? ' question is' : ' questions are') + ' due today · tap to start'),
 cardGo: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'mist', rvRun: null }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} },
@@ -4992,10 +5006,10 @@ const st = this.state, en = st.lang !== 'th', L = (a, b) => (en ? b : a);
 const t = this.todayGet(), pro = this.isPro();
 const go = (patch) => () => { this.sfx('tap'); this.setState(patch); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} };
 const defs = [
-['news', 'M5 4h12v16H5zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4', L('อ่านข่าววันนี้ 1 เรื่อง', 'Read today’s headline'), L('สังคมหรืออังกฤษก็ได้ แล้วตอบคำถาม', 'Social Studies or English, then answer'), go({ tab: 'content', cmode: 'exam', subject: 'social', day: 0, reading: true, rdTab: 'read' })],
-['globe', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z', L('เรียนบทเรียนบนลูกโลก 1 บท', 'Finish 1 globe lesson'), L('แตะประเทศ เรียน แล้วเก็บแสตมป์', 'Tap a country, learn, collect a stamp'), go({ tab: 'content', cmode: 'learn', learn: Object.assign({}, st.learn, { view: 'globe' }) })],
-['game', 'M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-1.5-2h-7L7 17a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01', L('เล่นเกม 1 รอบ', 'Play 1 game round'), L('Survive the Night หรือ Anomaly House', 'Survive the Night or Anomaly House'), go({ tab: 'mission', game: 'survive' })],
-['manifest', 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z', L('Manifest สัปดาห์นี้', 'Manifest this week'), L('สัปดาห์ละครั้ง ทำแล้วติ๊กถูกทั้งสัปดาห์', 'Once a week. Done = ticked all week'), go({ tab: 'manifest' })]
+['news', 'M5 4h12v16H5zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4', L('ซัดข่าววันนี้ 1 เรื่อง', 'Hit today’s headline'), L('สายสังคมหรือสายอังกฤษก็ได้ แล้วตอบให้โดน', 'Social Studies or English, then nail the answer'), go({ tab: 'content', cmode: 'exam', subject: 'social', day: 0, reading: true, rdTab: 'read' })],
+['globe', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z', L('ขับผ่านลูกโลก 1 บท', 'Drive through 1 globe lesson'), L('แตะประเทศ เรียน แล้วเก็บแสตมป์', 'Tap a country, learn, collect a stamp'), go({ tab: 'content', cmode: 'learn', learn: Object.assign({}, st.learn, { view: 'globe' }) })],
+['game', 'M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-1.5-2h-7L7 17a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01', L('ลงสนามเกม 1 รอบ', 'Hit the track: 1 game round'), L('Survive the Night หรือ Anomaly House', 'Survive the Night or Anomaly House'), go({ tab: 'mission', game: 'survive' })],
+['manifest', 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z', L('Manifest สัปดาห์นี้', 'Manifest this week'), L('สัปดาห์ละรอบ ทำแล้วติ๊กยาวทั้งสัปดาห์', 'Once a week. Done = ticked all week'), go({ tab: 'manifest' })]
 ];
 const isD = (k) => !!t.t[k] || (k === 'manifest' && this.mfWeekDone());
 const items = defs.map((d) => { const done = isD(d[0]); return { icon: '', d: done ? 'M5 12.5l4.5 4.5L19 7' : d[1], done: done, title: d[2], sub: d[3], go: d[4], cls: done ? 'dp-item dp-done' : 'dp-item', mark: done ? L('เสร็จแล้ว', 'Done') : L('ไปเลย →', 'Go →') }; });
@@ -5003,20 +5017,20 @@ const done = items.filter((x, i) => isD(defs[i][0])).length;
 const ciN = pro ? 20 : 10, allN = pro ? 60 : 30;
 const fl = st.flame || { count: 0 };
 return {
-title: L('แผนคืนนี้ของคุณ', 'Your plan for tonight'), chkTitle: L('กลุ่มดาวประจำวัน', 'Today’s constellation'), allStarsText: L('กลุ่มดาวครบแล้ว! คืนนี้ท้องฟ้าของคุณสว่างเต็มที่', 'Constellation complete! Your sky shines tonight'),
-sub: L('ทำครบ 4 อย่าง รับโบนัสเหรียญ และไฟต่อเนื่องไม่ดับ', 'Finish all 4 for a coin bonus and keep your flame alive'),
+title: L('แผนซิ่งคืนนี้', 'Tonight’s run'), chkTitle: L('กลุ่มดาวประจำวัน', 'Today’s constellation'), allStarsText: L('กลุ่มดาวครบแล้ว! คืนนี้ท้องฟ้าของคุณสว่างเต็มที่', 'Constellation complete! Your sky shines tonight'),
+sub: L('ซิ่งให้ครบ 4 ด่าน ได้โบนัสเหรียญ แถมสตรีคไม่ดับ', 'Clear all 4 checkpoints for a coin bonus and keep the streak alive'),
 items: items,
 count: done + ' / 4',
 barStyle: 'height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .6s;width:' + Math.round(done * 25) + '%',
-flame: (fl.count || 0) + ' ' + L('วันติด', (fl.count === 1 ? 'day' : 'days') + ' in a row'),
+flame: (fl.count || 0) + ' ' + L('วันติดเครื่อง', (fl.count === 1 ? 'day' : 'days') + ' revving'),
 ciDone: !!t.ci,
-ciLabel: t.ci ? L('เช็กอินแล้ววันนี้ ✓', 'Checked in today ✓') : L('เช็กอินวันนี้ +' + ciN + ' 🪙', 'Daily check-in +' + ciN + ' 🪙'),
-ciStyle: t.ci ? 'cursor:default;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(61,220,151,0.14);border:1px solid #3DDC97;color:#BFF5DC;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:#FFC83D;border:0;color:#2a1e00;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,0.3)',
+ciLabel: t.ci ? L('สตาร์ทเครื่องแล้ว ✓', 'Engine on ✓') : L('สตาร์ทเครื่อง +' + ciN + ' 🪙', 'Start engine +' + ciN + ' 🪙'),
+ciStyle: t.ci ? 'cursor:default;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(61,220,151,0.14);border:1px solid #3DDC97;color:#BFF5DC;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px' : 'cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#ff9a1f,#ff5a1f);border:0;color:#1a0a00;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:15px;box-shadow:0 0 18px rgba(255,122,26,.45),0 4px 0 rgba(0,0,0,0.3)',
 checkin: () => { const c = this.todayGet(); if (c.ci) return; this.sfx('ok'); this.setState({ today: Object.assign({}, c, { ci: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + ciN }) }); },
 canClaim: done === 4 && !t.claimed,
 claimed: done === 4 && !!t.claimed,
-claimLabel: L('รับโบนัส +' + allN + ' 🪙', 'Claim bonus +' + allN + ' 🪙'),
-claimedText: L('ครบแล้ว! พรุ่งนี้มาต่อกันนะ 🌙', 'All done! See you tomorrow night 🌙'),
+claimLabel: L('เข้าเส้นชัย รับโบนัส +' + allN + ' 🪙', 'Finish line bonus +' + allN + ' 🪙'),
+claimedText: L('เข้าเส้นชัยแล้ว! พรุ่งนี้ซิ่งต่อ 🌙', 'Checkered flag! Back tomorrow night 🌙'),
 claim: () => { const c = this.todayGet(); if (c.claimed) return; this.sfx('win'); this.setState({ today: Object.assign({}, c, { claimed: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + allN }) }); },
 pro: pro,
 noPro: !pro,
@@ -8469,10 +8483,10 @@ wl: this.walletVals(),
 au: this.authVals(),
 acct: (() => { const c = this.state.cloud || {}, on = !!this.cloudCfg(); return { line: !on ? LU('บัญชีออนไลน์ยังไม่เปิด: ข้อมูลเก็บในเครื่องนี้', 'Online accounts are off: data stays on this device') : c.user ? LU('บัญชีออนไลน์: ', 'Online account: ') + c.user.email : LU('ยังไม่ได้เข้าสู่ระบบ: ข้อมูลเก็บในเครื่องนี้', 'Not signed in: data stays on this device'), btn: c.user || !on ? LU('กระเป๋าเงิน', 'Wallet') : LU('เข้าสู่ระบบ / สมัคร', 'Sign in / sign up') }; })(),
 zv: 'zoomveil' + (this.state.gZoom === 1 ? ' zv1' : this.state.gZoom === 2 ? ' zv2' : ''),
-hx: { welcome: en ? 'Welcome to' : 'ยินดีต้อนรับสู่', c1: en ? 'Social Studies + English' : 'สังคมศึกษา + ภาษาอังกฤษ', c2: en ? 'Kids and teens' : 'สำหรับเด็กและวัยรุ่น', c3: en ? 'No ranking, no bullying' : 'ไม่จัดอันดับ ไม่มีการบูลลี่', sponsor: en ? 'Sponsor or hire us' : 'สนับสนุน หรือจ้างทีมเรา', sponsorSub: en ? 'Partnerships · Custom projects' : 'พาร์ตเนอร์ · งานสั่งทำ', souvTitle: en ? 'Souvenir collection' : 'สะสมของที่ระลึก', souvSub: en ? 'Earn points to collect souvenirs: pass a city +10, save a note +5, finish a review +3. You have ' + (this.state.pts || 0) + ' pts.' : 'สะสมแต้มเพื่อแลกของที่ระลึก: ผ่านเมือง +10 บันทึกโน้ต +5 ทบทวนจบ +3 ตอนนี้คุณมี ' + (this.state.pts || 0) + ' แต้ม' },
+hx: { welcome: en ? 'Start your engine at' : 'สตาร์ทเครื่องที่', c1: en ? 'Social Studies + English' : 'สังคมศึกษา + ภาษาอังกฤษ', c2: en ? 'For learners, racers and tinkerers' : 'ขาเรียน ขาซิ่ง ขาแต่ง มาหมด', c3: en ? 'No ranking, no bullying' : 'ไม่จัดอันดับ ไม่มีการบูลลี่', sponsor: en ? 'Sponsor or hire us' : 'สนับสนุน หรือจ้างทีมเรา', sponsorSub: en ? 'Partnerships · Custom projects' : 'พาร์ตเนอร์ · งานสั่งทำ', souvTitle: en ? 'Souvenir collection' : 'สะสมของที่ระลึก', souvSub: en ? 'Earn points to collect souvenirs: pass a city +10, save a note +5, finish a review +3. You have ' + (this.state.pts || 0) + ' pts.' : 'สะสมแต้มเพื่อแลกของที่ระลึก: ผ่านเมือง +10 บันทึกโน้ต +5 ทบทวนจบ +3 ตอนนี้คุณมี ' + (this.state.pts || 0) + ' แต้ม' },
 dy: this.dailyVals(), rvv: this.rvVals(), cy: this.cityVals(),
 hjumpLbl: en ? 'Jump to' : 'ข้ามไปที่',
-hjump: [['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', en ? 'Tonight' : 'แผนคืนนี้', '.dayplan'], ['M3 21V9l6-3v15M9 21V4l7 3v14M16 21v-9l5 2v7M12 9h.01M12 13h.01M6 12h.01M6 16h.01', 'My City', '.cyhome'], ['M5 4h12v16H5zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4', en ? 'News + exam' : 'ข่าวและโจทย์', '.hnewsbox'], ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z', en ? 'Inside' : 'มีอะไรบ้าง', '.hinside']].map((j) => ({ d: j[0], label: j[1], go: () => { this.sfx('tap'); try { const el = document.querySelector(j[2]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } })),
+hjump: [['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', en ? 'Tonight' : 'แผนซิ่ง', '.dayplan'], ['M3 21V9l6-3v15M9 21V4l7 3v14M16 21v-9l5 2v7M12 9h.01M12 13h.01M6 12h.01M6 16h.01', 'My City', '.cyhome'], ['M5 4h12v16H5zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4', en ? 'News + exam' : 'ข่าวและโจทย์', '.hnewsbox'], ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z', en ? 'Inside' : 'มีอะไรบ้าง', '.hinside']].map((j) => ({ d: j[0], label: j[1], go: () => { this.sfx('tap'); try { const el = document.querySelector(j[2]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } })),
 openTopup: () => { this.sfx('tap'); this.setState({ topup: { open: true, last: '' } }); },
 toggleSound: () => this.setState({ sound: !this.state.sound }),
 soundLabel: this.state.sound ? (en ? 'Sound on' : 'เปิดเสียงอยู่') : (en ? 'Sound off' : 'ปิดเสียงอยู่'),
@@ -8612,7 +8626,7 @@ hdAv: { has: !!this.state.avatar, no: !this.state.avatar, photo: this.state.avat
 onUsername: (e) => this.setState({ username: e && e.target ? e.target.value : '' }),
 twofa: this.state.twofa,
 showStats: !this.state.calm,
-flameCount: String(this.state.flame.count), coinWord: en ? 'Coins' : 'เหรียญ', flameTxt: (en ? 'Flame ' : 'ไฟ ') + this.state.flame.count + (en ? '' : ' วัน'), shieldTxt: (en ? 'Shield ' : 'โล่ ') + this.state.flame.shields + '/3', goFlame: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'flame' }); }, flameHelp: en ? 'Flame = days in a row you studied. Shields save your flame if you miss a day. Tap to learn more.' : 'ไฟ = จำนวนวันที่เรียนติดต่อกัน โล่ = ช่วยกันไฟไม่ดับเวลาลืมเรียน 1 วัน แตะเพื่อดูรายละเอียด',
+flameCount: String(this.state.flame.count), coinWord: en ? 'Coins' : 'เหรียญ', flameTxt: (en ? 'Streak ' : 'ติดเครื่อง ') + this.state.flame.count + (en ? '' : ' วัน'), shieldTxt: (en ? 'Shield ' : 'โล่ ') + this.state.flame.shields + '/3', goFlame: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'flame' }); }, flameHelp: en ? 'Flame = days in a row you studied. Shields save your flame if you miss a day. Tap to learn more.' : 'ไฟ = จำนวนวันที่เรียนติดต่อกัน โล่ = ช่วยกันไฟไม่ดับเวลาลืมเรียน 1 วัน แตะเพื่อดูรายละเอียด',
 flameLit: this.state.flame.last === this.flameKey(),
 flameFill: this.state.flame.last === this.flameKey() ? '#FF8A3D' : 'rgba(255,255,255,0.28)',
 flameLabel: 'Flame ' + this.state.flame.count + (this.state.flame.count === 1 ? ' day' : ' days') + ', ' + this.state.flame.shields + ' shield' + (this.state.flame.shields === 1 ? '' : 's'),
@@ -8907,7 +8921,7 @@ R('whats', T.whats, L('เวอร์ชัน ' + UPS[0].ver + ' · ดูว�
 { title: L('บัญชี', 'Account'), rows: [
 R('me', T.me, cu && cu.email ? L('เข้าสู่ระบบแล้ว', 'Signed in') : L('ชื่อ รูป และการเข้าสู่ระบบ', 'Name, photo and sign-in')),
 R('wallet', L('กระเป๋าเหรียญ', 'Coin wallet'), L('คงเหลือ ', 'Balance ') + coins + L(' เหรียญ · เติมเงิน ประวัติ', ' coins · top up, history'), () => { this.sfx('tap'); this.setState({ topup: { open: true, last: '' } }); }),
-R('flame', T.flame, (fl.count || 0) + L(' วันติด · โล่ ', '-day flame · shields ') + (fl.shields || 0) + '/3')
+R('flame', T.flame, (fl.count || 0) + L(' วันติดเครื่อง · โล่ ', '-day streak · shields ') + (fl.shields || 0) + '/3')
 ] },
 { title: L('การเรียนของฉัน', 'My learning'), rows: [
 R('notes', T.notes, n(S.notes) + L(' โน้ต · ทวนตามรอบ 1-3-7-14-30 วัน', ' notes · review at 1-3-7-14-30 days')),
