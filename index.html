@@ -50,6 +50,7 @@ window.STN_PAY = window.STN_PAY || {
 <script src="assets/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="assets/content/exam.js"></script>
 <script src="assets/content/missions.js"></script>
+<script src="assets/content/world-plus.js"></script>
 <script src="assets/content/legal.js"></script>
 <meta charset="utf-8">
 <title>The Study Night</title>
@@ -5525,6 +5526,14 @@ quiz: [
 { s: S, q: L("ในเดือนธันวาคม ฤดูใดของออสเตรเลีย", "Which season does Australia have in December?"), ctx: L("ออสเตรเลียอยู่ซีกโลกใต้ ฤดูตรงข้ามกับซีกโลกเหนือ", "Australia is in the Southern Hemisphere, opposite to the north."), o: [L("ฤดูร้อน", "Summer"), L("ฤดูหนาว", "Winter"), L("ฤดูใบไม้ร่วง", "Autumn"), L("ฤดูหนาวจัดตลอดปี", "Freezing all year")], a: 0, why: L("ซีกโลกใต้มีฤดูตรงข้ามกับซีกโลกเหนือ", "The Southern Hemisphere has opposite seasons.") }
 ] }
 ];
+/* ---------- deeper social steps + analysis questions for the world lessons (assets/content/world-plus.js) ---------- */
+const WP = (typeof window !== 'undefined' && window.STN_WORLD_PLUS) || {};
+ALL.forEach((c) => {
+const p = WP[c.id]; if (!p || !Array.isArray(p.steps) || !Array.isArray(p.quiz)) return;
+const kx = (x) => ({ a: L(x[0], x[1]), b: L(x[2], x[3]) });
+c.steps = c.steps.concat(p.steps.map((st) => ({ s: S, title: L(st.t[0], st.t[1]), body: st.b.map((x) => L(x[0], x[1])), ex: st.x.map(kx), think: L(st.k[0], st.k[1]) })));
+c.quiz = c.quiz.concat(p.quiz.map((q) => { const o = { s: S, q: L(q.q[0], q.q[1]), o: q.o.map((x) => L(x[0], x[1])), a: q.a, why: L(q.w[0], q.w[1]) }; if (q.c) o.ctx = L(q.c[0], q.c[1]); return o; }));
+});
 /* ---------- SOCIAL TRACK (injected) ---------- */
 const SOCX = (() => {
 const S = 'social';
