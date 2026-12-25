@@ -2,6 +2,37 @@
 <html lang="th"><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/f16825b4-11ed-4d19-b15a-18d1a572d40a.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/247870f1-864e-4e47-b5c1-fc8c6ff3f14d.js"};</script>
 <script src="config.js"></script>
 <script>
+/* Entry splash: shown before the first popup. Leaves when the app is drawn (and after a short minimum), or after 9 s whatever happens. */
+(function () {
+  var t0 = Date.now(), el = null, gone = false, seen = false;
+  try { seen = sessionStorage.getItem('stn_splash') === '1'; sessionStorage.setItem('stn_splash', '1'); } catch (e) {}
+  var min = seen ? 500 : 1500;
+  var css = '#stnSplash{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 38%,#1b2266 0,#0a0e33 55%,#03041a 100%);color:#fff;transition:opacity .6s ease,visibility .6s;font-family:Anuphan,system-ui,sans-serif}'
+    + '#stnSplash.out{opacity:0;visibility:hidden}'
+    + '#stnSplash .lg{width:112px;height:112px;filter:drop-shadow(0 10px 30px rgba(233,194,106,.35));animation:stnPop 1.1s cubic-bezier(.2,.9,.3,1) both}'
+    + '#stnSplash .wm{font-weight:800;font-size:34px;letter-spacing:.01em;background:linear-gradient(100deg,#fff6d0,#e9c26a 55%,#b9852a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:stnUp .9s .25s ease both}'
+    + '#stnSplash .by{font-size:13px;letter-spacing:.14em;color:#e9c26a;opacity:.8;animation:stnUp .9s .45s ease both}'
+    + '#stnSplash .bar{width:150px;height:2px;border-radius:2px;background:rgba(233,194,106,.2);overflow:hidden;margin-top:6px}'
+    + '#stnSplash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,#e9c26a,transparent);animation:stnSlide 1.3s ease-in-out infinite}'
+    + '@keyframes stnPop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}@keyframes stnUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes stnSlide{from{transform:translateX(-120%)}to{transform:translateX(300%)}}'
+    + '@media (prefers-reduced-motion:reduce){#stnSplash .lg,#stnSplash .wm,#stnSplash .by,#stnSplash .bar i{animation:none}}';
+  function make() {
+    if (el || gone) return;
+    var st = document.createElement('style'); st.textContent = css;
+    el = document.createElement('div'); el.id = 'stnSplash'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg class="lg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="spbg" cx=".5" cy=".32" r=".9"><stop offset="0" stop-color="#1b2266"/><stop offset=".55" stop-color="#0a0e33"/><stop offset="1" stop-color="#03041a"/></radialGradient><linearGradient id="spgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".42" stop-color="#e9c26a"/><stop offset="1" stop-color="#a06f1d"/></linearGradient><linearGradient id="spg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc92"/><stop offset=".5" stop-color="#d9a94a"/><stop offset="1" stop-color="#8d5f17"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#spbg)"/><rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="url(#spgd)" stroke-width="4"/><rect x="31" y="31" width="450" height="450" rx="84" fill="none" stroke="#e9c26a" stroke-opacity=".32" stroke-width="2"/><g transform=""><circle cx="96" cy="122" r="5" fill="#fff6d0" opacity=".85"/><circle cx="436" cy="214" r="4" fill="#fff6d0" opacity=".6"/><circle cx="70" cy="238" r="3.5" fill="#fff6d0" opacity=".5"/><circle cx="418" cy="372" r="3" fill="#fff6d0" opacity=".45"/><ellipse cx="256" cy="318" rx="206" ry="46" transform="rotate(-14 256 318)" fill="none" stroke="url(#spgd)" stroke-width="5" opacity=".55"/><path d="M322 84a128 128 0 1 0 0 232a104 104 0 1 1 0-232z" fill="url(#spgd)"/><path d="M392 128l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#fff6d0"/><path d="M92 318c64-16 126-6 164 26v92c-38-30-100-40-164-26z" fill="url(#spgd)"/><path d="M420 318c-64-16-126-6-164 26v92c38-30 100-40 164-26z" fill="url(#spg2)"/><path d="M256 344v92" stroke="#2a1d06" stroke-width="7" stroke-linecap="round"/><path d="M120 350c36-6 72 0 104 18M120 380c36-6 72 0 104 18" stroke="#5a3d0c" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M392 350c-36-6-72 0-104 18M392 380c-36-6-72 0-104 18" stroke="#4a3208" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/></g></svg><div class="wm">The Study Night</div><div class="by">BY REMOTENIGHTCLUB26</div><div class="bar"><i></i></div>';
+    (document.head || document.documentElement).appendChild(st); document.documentElement.appendChild(el);
+  }
+  function done() {
+    if (gone || !el) return; gone = true; el.classList.add('out');
+    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 800);
+  }
+  make();
+  var iv = setInterval(function () { if (!el) make(); if (document.querySelector('[data-tab]') && Date.now() - t0 >= min) { clearInterval(iv); done(); } }, 120);
+  setTimeout(function () { clearInterval(iv); done(); }, 9000);
+})();
+</script>
+<script>
 /* Safety net: remembers the last errors on this device only (never sent anywhere) and, if the page keeps failing or never starts,
    shows a small repair bar. "Refresh app files" clears the offline cache only: progress, notes and coins are NOT touched. */
 (function () {
@@ -51,6 +82,7 @@ window.STN_PAY = window.STN_PAY || {
 <script src="assets/content/exam.js"></script>
 <script src="assets/content/missions.js"></script>
 <script src="assets/content/world-plus.js"></script>
+<script src="assets/content/grammar-plus.js"></script>
 <script src="assets/content/legal.js"></script>
 <meta charset="utf-8">
 <title>The Study Night</title>
@@ -1121,8 +1153,6 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .dp-count{color:var(--g-cy);text-shadow:0 0 10px rgba(53,224,255,.55)}
 .dp-flame{background:rgba(255,122,26,.12)!important;border-color:rgba(255,122,26,.55)!important;border-radius:6px!important}
 .dp-claim{background:linear-gradient(135deg,#ff9a1f,#ff5a1f)!important;box-shadow:0 0 22px rgba(255,122,26,.5),0 5px 0 rgba(0,0,0,.3)!important}
-.hero-glow{display:inline-block;font-style:italic;transform:skewX(-7deg);padding-right:.12em}
-@media (prefers-reduced-motion:reduce){.hero-glow{transform:none}}
 
 .rvhome.rvhome-calm{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.2);box-shadow:none;animation:none}
 .rvhome.rvhome-calm .rvh-ic{background:rgba(255,255,255,.12);width:42px;height:42px}.rvhome.rvhome-calm .rvh-tx b{font-size:16px}.rvhome.rvhome-calm .rvh-tx small{color:#b9bde0}
@@ -1218,24 +1248,25 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="max-width:1120px;margin:0 auto;box-sizing:border-box;padding:5px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
 <div style="display:flex;align-items:center;gap:8px">
 <button type="button" class="coinbtn" sc-camel-on-click="{{ openTopup }}" aria-label="{{topup.openLabel}}" style="cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px;padding:0 4px 0 10px;border-radius:999px;background:linear-gradient(135deg,rgba(255,200,61,0.28),rgba(255,200,61,0.1));border:1px solid #FFC83D;color:var(--text);font-family:'Anuphan',sans-serif;font-weight:700;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,0.3)"><span style="font-size:15px"><svg class="ic" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v10M9.5 9.8h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"></path></svg></span><span style="font-size:12.5px;font-weight:600;opacity:.9">{{coinWord}}</span>{{coins}}<sc-if value="{{ dy.pro }}" hint-placeholder-val="{{ false }}"><span class="probadge">PRO</span></sc-if><span style="width:24px;height:24px;border-radius:50%;background:#FFC83D;color:#2a1e00;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin-left:2px">+</span></button>
-<svg class="hlogo" width="32" height="32" viewBox="0 0 512 512" aria-hidden="true">
-<defs>
-<linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a9c"/><stop offset="1" stop-color="#070b26"/></linearGradient>
-<linearGradient id="hlm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2b64d"/></linearGradient>
-<linearGradient id="hlpl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9defa"/></linearGradient>
-<linearGradient id="hlpr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e6e9ff"/></linearGradient>
+<svg class="hlogo" width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<radialGradient id="hlbg" cx=".5" cy=".32" r=".9"><stop offset="0" stop-color="#1b2266"/><stop offset=".55" stop-color="#0a0e33"/><stop offset="1" stop-color="#03041a"/></radialGradient>
+<linearGradient id="hlgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".42" stop-color="#e9c26a"/><stop offset="1" stop-color="#a06f1d"/></linearGradient>
+<linearGradient id="hlg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc92"/><stop offset=".5" stop-color="#d9a94a"/><stop offset="1" stop-color="#8d5f17"/></linearGradient>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#hlg)"/>
-<circle cx="96" cy="120" r="6" fill="#fff" opacity=".9"/><circle cx="430" cy="96" r="5" fill="#fff" opacity=".8"/><circle cx="64" cy="250" r="4" fill="#fff" opacity=".6"/><circle cx="452" cy="250" r="4" fill="#fff" opacity=".7"/>
-<path d="M322 84a128 128 0 1 0 0 232a104 104 0 1 1 0-232z" fill="url(#hlm)"/>
-<path d="M392 128l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#8ee3b5"/>
-<path d="M256 352c-34-26-92-34-150-22v-18c58-12 116-4 150 22z" fill="#6f7ce0" opacity=".0"/>
-<path d="M92 318c64-16 126-6 164 26v92c-38-30-100-40-164-26z" fill="url(#hlpl)"/>
-<path d="M420 318c-64-16-126-6-164 26v92c38-30 100-40 164-26z" fill="url(#hlpr)"/>
-<path d="M256 344v92" stroke="#1c2a78" stroke-width="6" stroke-linecap="round"/>
-<path d="M120 348c36-6 72 0 104 18M120 378c36-6 72 0 104 18" stroke="#8a93d8" stroke-width="5" stroke-linecap="round" fill="none"/>
-<path d="M392 348c-36-6-72 0-104 18M392 378c-36-6-72 0-104 18" stroke="#8a93d8" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg>
+<rect width="512" height="512" rx="112" fill="url(#hlbg)"/>
+<rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="url(#hlgd)" stroke-width="4"/>
+<rect x="31" y="31" width="450" height="450" rx="84" fill="none" stroke="#e9c26a" stroke-opacity=".32" stroke-width="2"/>
+<g transform="">
+<circle cx="96" cy="122" r="5" fill="#fff6d0" opacity=".85"/><circle cx="436" cy="214" r="4" fill="#fff6d0" opacity=".6"/><circle cx="70" cy="238" r="3.5" fill="#fff6d0" opacity=".5"/><circle cx="418" cy="372" r="3" fill="#fff6d0" opacity=".45"/>
+<ellipse cx="256" cy="318" rx="206" ry="46" transform="rotate(-14 256 318)" fill="none" stroke="url(#hlgd)" stroke-width="5" opacity=".55"/>
+<path d="M322 84a128 128 0 1 0 0 232a104 104 0 1 1 0-232z" fill="url(#hlgd)"/>
+<path d="M392 128l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#fff6d0"/>
+<path d="M92 318c64-16 126-6 164 26v92c-38-30-100-40-164-26z" fill="url(#hlgd)"/>
+<path d="M420 318c-64-16-126-6-164 26v92c38-30 100-40 164-26z" fill="url(#hlg2)"/>
+<path d="M256 344v92" stroke="#2a1d06" stroke-width="7" stroke-linecap="round"/>
+<path d="M120 350c36-6 72 0 104 18M120 380c36-6 72 0 104 18" stroke="#5a3d0c" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M392 350c-36-6-72 0-104 18M392 380c-36-6-72 0-104 18" stroke="#4a3208" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/>
+</g></svg>
 <div style="display:flex;flex-direction:column;line-height:1.3">
 <span style="font-family:'Anuphan',sans-serif;font-weight:700;font-size:16px;letter-spacing:0">{{t.brand}}</span>
 <span style="font-family:'Anuphan',sans-serif;font-weight:500;font-size:12px;color:var(--dim)">by RemoteNightclub26</span>
@@ -5547,6 +5578,15 @@ const p = WP[c.id]; if (!p || !Array.isArray(p.steps) || !Array.isArray(p.quiz))
 const kx = (x) => ({ a: L(x[0], x[1]), b: L(x[2], x[3]) });
 c.steps = c.steps.concat(p.steps.map((st) => ({ s: S, title: L(st.t[0], st.t[1]), body: st.b.map((x) => L(x[0], x[1])), ex: st.x.map(kx), think: L(st.k[0], st.k[1]) })));
 c.quiz = c.quiz.concat(p.quiz.map((q) => { const o = { s: S, q: L(q.q[0], q.q[1]), o: q.o.map((x) => L(x[0], x[1])), a: q.a, why: L(q.w[0], q.w[1]) }; if (q.c) o.ctx = L(q.c[0], q.c[1]); return o; }));
+});
+/* ---------- more English grammar, one topic per lesson (assets/content/grammar-plus.js) ---------- */
+const GP = (typeof window !== 'undefined' && window.STN_GRAMMAR_PLUS) || {};
+ALL.forEach((c) => {
+const g = GP[c.id]; if (!g || !g.t || !Array.isArray(g.quiz)) return;
+let at = -1; c.steps.forEach((st, i) => { if (st.s === E) at = i; });
+const step = { s: E, title: L(g.t[0], g.t[1]), body: g.b.map((x) => L(x[0], x[1])), ex: g.x.map((x) => ({ a: x, b: '✓' })), think: L('ลองแต่งประโยคของตัวเองอีก 2 ประโยคด้วยโครงสร้างนี้', 'Write 2 more sentences of your own using this structure.') };
+c.steps.splice(at + 1, 0, step);
+c.quiz = c.quiz.concat(g.quiz.map((q) => ({ s: E, q: L('เลือกคำตอบที่ถูกต้อง', 'Choose the correct answer.'), ctx: q.c, o: q.o.slice(), a: q.a, why: L(q.w[0], q.w[1]) })));
 });
 /* ---------- SOCIAL TRACK (injected) ---------- */
 const SOCX = (() => {
