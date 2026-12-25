@@ -3,4 +3,4 @@
    Find them in Supabase > Project Settings > API:
      url = "Project URL"        key = "anon public" key (this key is meant to be public; never put the service_role key here)
    Left empty, the site runs in device-only demo mode. */
-window.STN_CLOUD = { url: '', key: '' };
+window.STN_CLOUD = { url: 'https://nsmptaafjxhwwdvhahpf.supabase.co', key: '' };
