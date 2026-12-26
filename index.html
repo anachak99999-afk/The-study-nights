@@ -775,6 +775,11 @@ a.acr{text-decoration:none}
 .hdav{cursor:pointer;flex:none;width:32px;height:32px;padding:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3a3f9c,#1b1f5a);border:1.5px solid rgba(232,201,138,.7);box-shadow:0 2px 0 rgba(0,0,0,.28);color:#FFE9A8;font-family:'Anuphan',sans-serif;font-weight:800;font-size:14px;-webkit-tap-highlight-color:transparent}
 .hdav img{width:100%;height:100%;object-fit:cover;display:block}
 .hdav:active{transform:scale(.92)}
+.hdmenu{cursor:pointer;flex:none;width:32px;height:32px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1.5px solid rgba(255,255,255,.28);color:#fff}
+.hdmenu.on{border-color:#F4C76B;color:#F4C76B}.hdmenu:active{transform:scale(.92)}
+[data-tabbar] .tab-mid{position:relative;width:68px;height:68px;min-height:0!important;margin:-26px auto 0!important;padding:0!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,#ffe6a3,#f2b84b 55%,#c98a1c)!important;border:3px solid #0a0a1c!important;box-shadow:0 0 0 1.5px rgba(244,199,107,.6),0 8px 22px -4px rgba(244,184,75,.65)!important;color:#241606!important}
+[data-tabbar] .tab-mid.on{box-shadow:0 0 0 2px #fff,0 0 26px 2px rgba(255,214,120,.8)!important}
+[data-tabbar] .tab-mid span{color:#241606!important;font-weight:700!important}
 /* account: solid rounded bars v3 (theme tab keeps see-through background) */
 .acsolid{max-width:none!important;width:100%;padding:0 0 24px!important;gap:0!important;background:radial-gradient(120% 60% at 50% 0,#1a1d52 0,#0d1030 45%,#080a1c 100%);min-height:100vh;border-radius:0!important}
 .acsolid .ac-h1{padding:22px max(14px,calc((100% - 720px)/2)) 12px;font-size:28px}
@@ -1327,6 +1332,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <button type="button" sc-camel-on-click="{{ setEn }}" aria-label="English" style="{{enBtn}}">EN</button>
 </div>
 <button type="button" class="hdav{{hdAv.cls}}" sc-camel-on-click="{{ hdAv.go }}" aria-label="{{hdAv.aria}}"><sc-if value="{{ hdAv.has }}" hint-placeholder-val="{{ false }}"><img src="{{hdAv.photo}}" alt=""></sc-if><sc-if value="{{ hdAv.no }}" hint-placeholder-val="{{ true }}"><span>{{initial}}</span></sc-if></button>
+<button type="button" class="hdmenu{{hdAv.menuCls}}" sc-camel-on-click="{{ hdAv.go }}" aria-label="{{hdAv.menuAria}}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </div>
 </div>
 </div>
@@ -2906,9 +2912,9 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <!-- BOTTOM TAB BAR -->
 <div style="height:84px;flex:none" aria-hidden="true"></div>
 <div data-tabbar="" style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,28,0.96);border-top:1px solid rgba(255,255,255,0.18);padding-bottom:env(safe-area-inset-bottom,0px)">
-<div style="max-width:720px;margin:0 auto;box-sizing:border-box;padding:8px 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px">
+<div style="max-width:720px;margin:0 auto;box-sizing:border-box;padding:8px 12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:center">
 <sc-for list="{{navItems}}" as="n" hint-placeholder-count="6">
-<button type="button" sc-camel-on-click="{{ n.go }}" aria-label="{{ n.full }}" style="{{n.style}}">
+<button type="button" class="{{n.cls}}" sc-camel-on-click="{{ n.go }}" aria-label="{{ n.full }}" style="{{n.style}}">
 <sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ false }}"><b class="newtab">NEW</b></sc-if>
 <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="{{n.iconStyle}}" aria-hidden="true"><path d="{{n.d}}"></path></svg>
 <span style="font-family:'Anuphan',sans-serif;font-weight:500;font-size:12px;line-height:1.3">{{n.label}}</span>
@@ -8143,15 +8149,16 @@ const NAVS = [
 const navItems = NAVS.map((n, i) => {
 const on = tab === n.id;
 return {
+cls: (n.id === 'content' ? 'tab-mid' : '') + (on ? ' on' : ''), skip: n.id === 'account',
 d: n.d,
 label: t.nav[i],
 full: t.navFull[i],
 isNew: n.id === 'manifest',
 go: () => this.setState({ tab: n.id }),
 style: "position:relative;cursor:pointer;border:0;min-height:56px;box-sizing:border-box;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;" + (on ? 'background:rgba(255,255,255,0.12);color:#fff' : 'background:transparent;color:' + '#A9ADD0'),
-iconStyle: on ? 'stroke:#ffffff;animation:pop .45s cubic-bezier(.22,1,.36,1) both' : 'stroke:#A9ADD0'
+iconStyle: n.id === 'content' ? 'stroke:#241606' + (on ? ';animation:pop .45s cubic-bezier(.22,1,.36,1) both' : '') : (on ? 'stroke:#ffffff;animation:pop .45s cubic-bezier(.22,1,.36,1) both' : 'stroke:#A9ADD0')
 };
-});
+}).filter((n) => !n.skip);
 
 /* ---------- HOME LINKS + COIN TOP-UP ---------- */
 const lvx = this.learnVals(en);
@@ -8723,7 +8730,7 @@ fbSent: this.state.fbSent,
 chips: chips,
 username: username,
 initial: initial,
-hdAv: { has: !!this.state.avatar, no: !this.state.avatar, photo: this.state.avatar || '', cls: this.state.avatar ? ' has' : '', aria: en ? 'Profile photo settings' : 'ตั้งค่ารูปโปรไฟล์', go: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'me', dataAsk: false, guideSeen: Object.assign({}, this.state.guideSeen || {}, { account: true }) }); } },
+hdAv: { has: !!this.state.avatar, no: !this.state.avatar, photo: this.state.avatar || '', cls: this.state.avatar ? ' has' : '', aria: en ? 'Profile photo settings' : 'ตั้งค่ารูปโปรไฟล์', menuCls: tab === 'account' ? ' on' : '', menuAria: en ? 'Menu and settings' : 'เมนูและการตั้งค่า', go: () => { this.sfx('tap'); this.setState({ tab: 'account', acTab: 'me', dataAsk: false, guideSeen: Object.assign({}, this.state.guideSeen || {}, { account: true }) }); } },
 onUsername: (e) => this.setState({ username: e && e.target ? e.target.value : '' }),
 twofa: this.state.twofa,
 showStats: !this.state.calm,
