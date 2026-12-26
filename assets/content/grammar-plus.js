@@ -26,7 +26,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "If she ___ hard, she will pass the exam.",
+    "c": "At a restaurant\nA: Do you think Mia will pass the exam?\nB: Sure. If she ___ hard, she will pass.",
     "o": [
      "studies",
      "will study",
@@ -40,7 +40,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "___ you hurry, you will miss the train.",
+    "c": "At the bus stop\nA: The last bus leaves in five minutes!\nB: ___ you hurry, you will miss it.",
     "o": [
      "If",
      "While",
@@ -77,7 +77,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "If I ___ you, I would study harder.",
+    "c": "At a restaurant\nA: I can’t decide what to order. What would you pick?\nB: If I ___ you, I would try the green curry.",
     "o": [
      "was being",
      "were",
@@ -91,7 +91,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "If we had more time, we ___ visit the museum.",
+    "c": "At a travel agency\nA: Why don’t we visit the museum?\nB: If we had more time, we ___ visit it.",
     "o": [
      "will",
      "can",
@@ -128,7 +128,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "If I had known, I ___ you.",
+    "c": "At a restaurant\nA: Why didn’t you tell me the soup was spicy?\nB: If I had known, I ___ you.",
     "o": [
      "would tell",
      "would have told",
@@ -142,7 +142,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "If she ___ the bus, she would have been late.",
+    "c": "At school\nA: Pim was on time today!\nB: Lucky her. If she ___ the early bus, she would have been late.",
     "o": [
      "did not catch",
      "had not caught",
@@ -179,7 +179,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "I wish I ___ taller.",
+    "c": "At the basketball court\nA: Do you want to join the team?\nB: Yes, but I wish I ___ taller.",
     "o": [
      "am",
      "were",
@@ -193,7 +193,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "She failed. She wishes she ___ harder.",
+    "c": "At school\nA: Did Nok pass the test?\nB: No, she failed. She wishes she ___ harder.",
     "o": [
      "studies",
      "would study",
@@ -230,7 +230,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "Thai silk ___ in Surin.",
+    "c": "At a market\nA: This silk scarf is beautiful!\nB: Thank you. Thai silk ___ in Surin.",
     "o": [
      "makes",
      "is made",
@@ -244,7 +244,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "The bridge ___ at the moment.",
+    "c": "At a restaurant\nA: Why is the street outside so noisy?\nB: The bridge ___ at the moment.",
     "o": [
      "is repairing",
      "repairs",
@@ -281,7 +281,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "The letter ___ yesterday.",
+    "c": "At the post office\nA: Did you get my letter?\nB: Yes, it ___ yesterday.",
     "o": [
      "was sent",
      "is sent",
@@ -295,7 +295,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "The winners ___ next week.",
+    "c": "At school\nA: When do we find out the winners?\nB: The winners ___ next week.",
     "o": [
      "will announce",
      "will be announced",
@@ -332,7 +332,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "“I will call you tomorrow,” he said. → He said he ___ me the next day.",
+    "c": "On the phone\nA: What did Tom say?\nB: He said he ___ me the next day.",
     "o": [
      "would call",
      "will call",
@@ -346,7 +346,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "“I have lost my key,” she said. → She said she ___ her key.",
+    "c": "At a restaurant\nA: Why is Mali waiting outside?\nB: She said she ___ her key.",
     "o": [
      "lost",
      "has lost",
@@ -383,7 +383,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "“Where do you live?” → She asked me ___.",
+    "c": "At the bank\nA: What did the clerk ask you?\nB: She asked me ___.",
     "o": [
      "where did I live",
      "where I lived",
@@ -397,7 +397,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "“Close the door,” he said to me. → He told me ___.",
+    "c": "At school\nA: What did the teacher say?\nB: He told me ___.",
     "o": [
      "to close the door",
      "close the door",
@@ -434,7 +434,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "They can swim, ___?",
+    "c": "At the pool\nA: Are the twins ready for the race?\nB: They can swim, ___?",
     "o": [
      "can they",
      "can’t they",
@@ -448,7 +448,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "Let’s go out, ___?",
+    "c": "At a restaurant\nA: It’s so hot in here. Let’s go out, ___?\nB: Good idea.",
     "o": [
      "will we",
      "don’t we",
@@ -485,7 +485,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "I had my phone ___ yesterday.",
+    "c": "At a phone shop\nA: Your phone looks brand new!\nB: I had my phone ___ yesterday.",
     "o": [
      "repair",
      "repaired",
@@ -499,7 +499,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "She got her brother ___ her homework.",
+    "c": "At home\nA: Did Pim do her homework alone?\nB: No, she got her brother ___ it.",
     "o": [
      "do",
      "doing",
@@ -536,7 +536,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "We ___ play football every day when we were kids.",
+    "c": "At a restaurant\nA: Do you still play football?\nB: Not really. We ___ play every day when we were kids.",
     "o": [
      "are used to",
      "used to",
@@ -550,7 +550,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "I am not used to ___ spicy food.",
+    "c": "At a restaurant\nA: Do you like the spicy food here?\nB: Honestly, I am not used to ___ spicy food.",
     "o": [
      "eat",
      "ate",
@@ -587,7 +587,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "She ___ TV when I called her.",
+    "c": "On the phone\nA: Why didn’t you pick up?\nB: Sorry, I ___ TV when you called.",
     "o": [
      "watched",
      "was watching",
@@ -601,7 +601,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "While I ___ home, I saw an accident.",
+    "c": "At a coffee shop\nA: Where did you see the accident?\nB: While I ___ home, I saw it.",
     "o": [
      "walk",
      "walked",
@@ -638,7 +638,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "The Mekong is one of ___ rivers in Asia.",
+    "c": "In geography class\nA: Is the Mekong a long river?\nB: Yes, it is one of ___ rivers in Asia.",
     "o": [
      "long",
      "longer",
@@ -652,7 +652,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "She is the ___ student in our class.",
+    "c": "At school\nA: Who gets the top grades?\nB: Mali. She is the ___ student in our class.",
     "o": [
      "best",
      "better",
@@ -689,7 +689,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "By the time we got to the station, the train ___.",
+    "c": "At the station\nA: Why are you so upset?\nB: By the time we got to the station, the train ___.",
     "o": [
      "left",
      "had left",
@@ -703,7 +703,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "He was tired because he ___ all night.",
+    "c": "At home\nA: Why did Dad look so tired?\nB: He was tired because he ___ all night.",
     "o": [
      "has worked",
      "works",
@@ -740,7 +740,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "It was ___ hot day that we went swimming.",
+    "c": "At a restaurant\nA: Did you go to the beach?\nB: Yes! It was ___ hot day that we went swimming.",
     "o": [
      "so",
      "such a",
@@ -754,7 +754,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "She is not ___ to join the army.",
+    "c": "At a recruiting office\nA: Can Mali join the army?\nB: No. She is not ___ to join yet.",
     "o": [
      "enough old",
      "so old",
@@ -791,7 +791,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "He avoided ___ the question.",
+    "c": "At school\nA: Did he answer the question?\nB: No, he avoided ___ the question.",
     "o": [
      "to answer",
      "answering",
@@ -805,7 +805,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "We hope ___ you soon.",
+    "c": "At the door of a restaurant\nA: Thank you for the meal!\nB: We hope ___ you soon.",
     "o": [
      "seeing",
      "see",
@@ -842,7 +842,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "___ the news, she burst into tears.",
+    "c": "At school\nA: Why did she cry?\nB: ___ the news, she burst into tears.",
     "o": [
      "Hear",
      "Heard",
@@ -856,7 +856,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "___ by experts, the report is reliable.",
+    "c": "At a meeting\nA: Can I trust this report?\nB: ___ by experts, the report is reliable.",
     "o": [
      "Writing",
      "Wrote",
@@ -893,7 +893,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "Do you know ___?",
+    "c": "At a restaurant\nA: Excuse me, do you know ___?\nB: Mali? She is in the kitchen.",
     "o": [
      "where is she",
      "where she is",
@@ -907,7 +907,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "I do not know ___ he lives here.",
+    "c": "At a party\nA: Does Pat live near the restaurant?\nB: I do not know ___ he lives here.",
     "o": [
      "that",
      "what",
@@ -944,7 +944,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "I like neither tea ___ coffee.",
+    "c": "At a restaurant\nA: Would you like tea or coffee?\nB: I like neither tea ___ coffee, thanks.",
     "o": [
      "or",
      "nor",
@@ -958,7 +958,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "Both the teacher ___ the students were late.",
+    "c": "At school\nA: Who was late today?\nB: Both the teacher ___ the students were late.",
     "o": [
      "or",
      "nor",
@@ -995,7 +995,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "The harder you work, ___ you get.",
+    "c": "At the gym\nA: Why are you getting better so fast?\nB: The harder you work, ___ you get.",
     "o": [
      "the better",
      "better",
@@ -1009,7 +1009,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "The weather is getting ___.",
+    "c": "At a restaurant\nA: Is it winter already?\nB: Yes, the weather is getting ___.",
     "o": [
      "coldest and coldest",
      "cold and colder",
@@ -1046,7 +1046,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "We had to ___ the meeting because of the storm. (delay)",
+    "c": "At the office\nA: Is the meeting still on today?\nB: No, we had to ___ it because of the storm. (delay)",
     "o": [
      "put off",
      "put on",
@@ -1060,7 +1060,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "Look the word ___ in a dictionary.",
+    "c": "At school\nA: What does “ambrosia” mean?\nB: Not sure. Look the word ___ in a dictionary.",
     "o": [
      "at",
      "on",
@@ -1097,7 +1097,7 @@ window.STN_GRAMMAR_PLUS = {
   ],
   "quiz": [
    {
-    "c": "Rarely ___ such kindness.",
+    "c": "At a restaurant\nA: Do you often see kindness like this?\nB: Rarely ___ such kindness.",
     "o": [
      "I have seen",
      "have I seen",
@@ -1111,7 +1111,7 @@ window.STN_GRAMMAR_PLUS = {
     ]
    },
    {
-    "c": "No sooner had he sat down ___ the phone rang.",
+    "c": "At a restaurant\nA: What happened at dinner?\nB: No sooner had he sat down ___ the phone rang.",
     "o": [
      "when",
      "then",
