@@ -1879,7 +1879,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <sc-for list="{{lv.introList}}" as="it" hint-placeholder-count="3">
 <div class="rise" style="{{it.style}}">
 <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#1d1a14;color:#f6f1e6;display:flex;align-items:center;justify-content:center;font-family:'Anuphan',sans-serif;font-weight:700;font-size:13px">{{it.n}}</span>
-<div style="min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:17px">{{it.t}}</span><span style="{{it.chipStyle}}">{{it.chip}}</span></div><div style="color:#5a5242;font-size:15px">{{it.d}}</div></div>
+<div style="min-width:0"><sc-if value="{{ it.hasSec }}" hint-placeholder-val="{{ false }}"><div style="{{it.secStyle}}">{{it.sec}}</div></sc-if><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:17px">{{it.t}}</span></div><div style="color:#5a5242;font-size:15px">{{it.d}}</div></div>
 </div>
 </sc-for>
 </div>
@@ -5645,14 +5645,22 @@ const kx = (x) => ({ a: L(x[0], x[1]), b: L(x[2], x[3]) });
 c.steps = c.steps.concat(p.steps.map((st) => ({ s: S, title: L(st.t[0], st.t[1]), body: st.b.map((x) => L(x[0], x[1])), ex: st.x.map(kx), think: L(st.k[0], st.k[1]) })));
 c.quiz = c.quiz.concat(p.quiz.map((q) => { const o = { s: S, q: L(q.q[0], q.q[1]), o: q.o.map((x) => L(x[0], x[1])), a: q.a, why: L(q.w[0], q.w[1]) }; if (q.c) o.ctx = L(q.c[0], q.c[1]); return o; }));
 });
-/* ---------- more English grammar, one topic per lesson (assets/content/grammar-plus.js) ---------- */
+/* ---------- Grammar Lab: six extra English-only lessons on the Thailand route (assets/content/grammar-plus.js) ---------- */
 const GP = (typeof window !== 'undefined' && window.STN_GRAMMAR_PLUS) || {};
-ALL.forEach((c) => {
-const g = GP[c.id]; if (!g || !g.t || !Array.isArray(g.quiz)) return;
-let at = -1; c.steps.forEach((st, i) => { if (st.s === E) at = i; });
-const step = { s: E, title: L(g.t[0], g.t[1]), body: g.b.map((x) => L(x[0], x[1])), ex: g.x.map((x) => ({ a: x, b: '✓' })), think: L('ลองแต่งประโยคของตัวเองอีก 2 ประโยคด้วยโครงสร้างนี้', 'Write 2 more sentences of your own using this structure.') };
-c.steps.splice(at + 1, 0, step);
-c.quiz = c.quiz.concat(g.quiz.map((q) => ({ s: E, q: L('เลือกคำตอบที่ถูกต้อง', 'Choose the correct answer.'), ctx: q.c, o: q.o.slice(), a: q.a, why: L(q.w[0], q.w[1]) })));
+const GRP = [
+{ id: 'g1', prov: L('ลำปาง', 'Lampang'), pin: [99.49, 18.29], name: 'Conditionals and wishes', sub: L('ภาคเหนือ · เมืองของ “ถ้า… แล้ว…”', 'The North · the city of “if… then…”'), t: ['count', 'non', 'art', 'poss'] },
+{ id: 'g2', prov: L('นครราชสีมา', 'Nakhon Ratchasima'), pin: [102.1, 14.97], name: 'Passive and causative', sub: L('ภาคตะวันออกเฉียงเหนือ · เมืองของสิ่งที่ถูกกระทำ', 'The Northeast · the city of things done to us'), t: ['kk', 'st', 'cambodia'] },
+{ id: 'g3', prov: L('พิษณุโลก', 'Phitsanulok'), pin: [100.26, 16.82], name: 'Reporting and asking', sub: L('ภาคเหนือตอนล่าง · เมืองของการเล่าต่อและการถาม', 'The Lower North · the city of retelling and asking'), t: ['cb', 'kc', 'laos', 'japan'] },
+{ id: 'g4', prov: L('อุบลราชธานี', 'Ubon Ratchathani'), pin: [104.86, 15.23], name: 'Past and habits', sub: L('อีสานใต้ · เมืองของเรื่องในอดีตและนิสัยเก่า', 'The Lower Northeast · the city of the past and old habits'), t: ['myanmar', 'vietnam', 'europe'] },
+{ id: 'g5', prov: L('สงขลา', 'Songkhla'), pin: [100.6, 7.21], name: 'Comparing and degree', sub: L('ภาคใต้ · เมืองของการเปรียบเทียบและระดับ', 'The South · the city of comparing and degree'), t: ['malaysia', 'russia', 'namerica', 'africa'] },
+{ id: 'g6', prov: L('ตรัง', 'Trang'), pin: [99.61, 7.56], name: 'Advanced structures', sub: L('ภาคใต้ · เมืองของโครงสร้างประโยคขั้นสูง', 'The South · the city of advanced structures'), t: ['china', 'india', 'samerica', 'australia'] }
+];
+GRP.forEach((g, gi) => {
+const tops = g.t.map((k) => GP[k]).filter((x) => x && x.t && Array.isArray(x.quiz));
+if (!tops.length) return;
+ALL.push({ id: g.id, no: 9 + gi, prov: g.prov, name: g.name, soc: '', sub: g.sub, pin: g.pin,
+steps: tops.map((x) => ({ s: E, title: L(x.t[0], x.t[1]), body: x.b.map((y) => L(y[0], y[1])), ex: x.x.map((y) => ({ a: y, b: '✓' })), think: L('ลองแต่งประโยคของตัวเองอีก 2 ประโยคด้วยโครงสร้างนี้', 'Write 2 more sentences of your own using this structure.') })),
+quiz: tops.reduce((acc, x, xi) => acc.concat(x.quiz.map((q, qi) => ({ s: E, q: L('เลือกคำตอบที่ถูกต้อง', 'Choose the correct answer.'), ctx: q.c, o: q.o.slice(), a: q.a, why: L(q.w[0], q.w[1]) }))), []) });
 });
 /* ---------- SOCIAL TRACK (injected) ---------- */
 const SOCX = (() => {
@@ -7018,7 +7026,8 @@ const arr = STR[k].map(fill).map((c, i) => Object.assign(NEWIDS[c.id] ? ROT(c, i
 arr.sort((a, b) => (a.ch - b.ch) || ((a.soon ? 1 : 0) - (b.soon ? 1 : 0)) || (a._i - b._i));
 arr.forEach((c, i) => SOCN.push(Object.assign({}, c, { track: S, strand: k, no: i + 1, _i: undefined })));
 });
-return ALL.map((c) => (c.country || c.soon ? c : Object.assign({}, c, { steps: c.steps.filter((x) => x.s !== S), quiz: c.quiz.filter((x) => x.s !== S) }))).concat(SOCN);
+const PTS = (c) => { const ord = (a) => a.map((x, i) => [x, i]).sort((p, q) => ((p[0].s === S ? 1 : 0) - (q[0].s === S ? 1 : 0)) || (p[1] - q[1])).map((p) => p[0]); return Object.assign({}, c, { steps: ord(c.steps), quiz: ord(c.quiz) }); };
+return ALL.map((c) => (c.country ? PTS(c) : c.soon ? c : Object.assign({}, c, { steps: c.steps.filter((x) => x.s !== S), quiz: c.quiz.filter((x) => x.s !== S) }))).concat(SOCN);
 }
 extraLand() {
 return [[[79.87, 9.8], [80.25, 9.83], [80.82, 9.27], [81.2, 8.52], [81.88, 7.52], [81.79, 6.48], [81.3, 6.18], [80.58, 5.92], [80.05, 6.24], [79.85, 6.95], [79.8, 7.98], [79.95, 8.94]]];
@@ -7330,9 +7339,12 @@ const nbCity = (sel0 => (sel0 ? allCities.filter((c) => c.country && c.id === se
 const playable = cities.filter((c) => !c.soon);
 const stampCount = playable.filter((c) => !!lr.stamps[c.id]).length;
 
+const pinfo = (arr, i) => { const s0 = arr[i] ? arr[i].s : 'english'; const kinds = []; arr.forEach((x) => { if (kinds.indexOf(x.s) < 0) kinds.push(x.s); }); const first = arr.findIndex((x) => x.s === s0); return { kinds: kinds.length, part: kinds.indexOf(s0) + 1, name: subjLabel(s0), first: first, pos: i - first + 1, n: arr.filter((x) => x.s === s0).length, s: s0 }; };
+const partTxt = (p) => (p.kinds > 1 ? L('ส่วนที่ ', 'PART ') + p.part + ' จาก ' + p.kinds + ' · ' : '').replace(' จาก ', en ? ' of ' : ' จาก ') + p.name;
+const chipBig = (k) => chipSt(k) + ';font-size:14px;padding:5px 14px;font-weight:700;letter-spacing:.02em';
 const nS = city.steps.length || 1;
 const nQ = city.quiz.length || 1;
-const need = Math.max(1, nQ - 1);
+const need = Math.max(1, Math.ceil(nQ * 0.75));
 const price = (c) => 40 + c.no * 10;
 const dayNo = Math.floor(Date.now() / 86400000);
 const saleCity = playable[dayNo % playable.length];
@@ -7668,7 +7680,7 @@ fey.tabs = TABS.map((tb, i) => ({ label: tb[0], d: tb[1], pick: () => this.setSt
 [0, 1, 2, 3, 4, 5].forEach((i) => { fey['p' + i] = lti === i; });
 const pvw = FD2 && gdd ? { has: true, portrait: this.portrait(gdd[2], true), name: gdd[0], role: gdd[1], title: 'ที่นี่คุณจะได้เจออะไร', lead: FD2.lead, meets: FD2.meets.slice(0, city.steps.length).map((m, i) => ({ n: String(i + 1), t: m })), stat: city.steps.length + ' บทเรียน · ' + FD2.steps.slice(0, city.steps.length).reduce((a, b) => a + b.vocab.length, 0) + ' ศัพท์ · ' + city.quiz.length + ' ข้อ' } : { has: false, portrait: '', name: '', role: '', title: '', lead: '', meets: [], stat: '' };
 const step = city.steps[Math.min(lr.step, nS - 1)] || { s: 'english', title: '', body: [], ex: [] };
-const dots = city.steps.map((x, i) => ({ style: 'width:' + (i === lr.step ? 28 : 8) + 'px;height:8px;border-radius:999px;background:' + (i <= lr.step ? 'var(--a1)' : 'rgba(255,255,255,0.22)') }));
+const dots = city.steps.map((x, i) => ({ style: (i > 0 && x.s !== city.steps[i - 1].s ? 'margin-left:10px;' : '') + 'width:' + (i === lr.step ? 28 : 8) + 'px;height:8px;border-radius:999px;background:' + (i <= lr.step ? 'var(--a1)' : 'rgba(255,255,255,0.22)') }));
 
 /* ----- check ----- */
 const q = city.quiz[Math.min(lr.qi, nQ - 1)] || { s: 'english', q: '', o: [], a: 0, why: '' };
@@ -7772,7 +7784,7 @@ earnHint: L('เก็บเหรียญ: จบบทเรียน +20 · 
 gainText: L('เหรียญรอบนี้ +', 'Coins this run +') + lr.gain + ' 🪙 · ' + L('คงเหลือ ', 'Balance ') + lr.coins + ' 🪙',
 noteTitle: noteTitle, noteText: noteText, noteOpen: noteOpen, noteLocked: noteLocked,
 enterThai: () => setL({ view: 'country', warn: false }),
-enterLabel: L('เข้าประเทศไทย · สำรวจแล้ว ', 'Enter Thailand · Explored ') + totalPct + '%',
+enterLabel: nbCity ? L('เข้า' + U[sel].name + ' · เริ่มบทเรียน', 'Enter ' + U[sel].name + ' · start the lesson') : L('เข้าประเทศไทย · สำรวจแล้ว ', 'Enter Thailand · Explored ') + totalPct + '%',
 unitList: unitList,
 gp: gp,
 notGlobe: view !== 'globe',
@@ -7803,13 +7815,13 @@ chaps: isSoc ? strand.chapters.map((cp) => { const us = cities.filter((c) => c.c
 chapTitle: chapMeta ? strand.code + ' ' + strand.name + ' · ' + L('บทที่ ', 'Chapter ') + chapMeta.n : '', chapName: chapMeta ? chapMeta.name : '', chapSub: chapMeta ? chapMeta.sub : '',
 warn: lr.warn, warnText: lr.warnKind === 'coins' ? L('เหรียญไม่พอสำหรับตั๋วบิน ลองทำด่านที่ผ่านแล้วซ้ำเพื่อเก็บเหรียญเพิ่ม', 'Not enough coins for this flight. Retry a cleared quiz to earn more.') : (isSoc ? L('ต้องผ่านด่านพาสปอร์ตของบทก่อนหน้าในสาระนี้ก่อน จึงจะเดินทางต่อได้', 'Clear passport control in the previous lesson of this strand before travelling on.') : L('ต้องผ่านด่านพาสปอร์ตของจังหวัดก่อนหน้า จึงจะเดินทางต่อได้', 'Clear passport control in the previous province before travelling on.')),
 introName: city.prov, introSub: city.sub + (city.track ? ' · ' + L('สังคมศึกษา', 'Social studies') + ': ' + city.name : ' · English: ' + city.name), introNo: String(city.no).padStart(2, '0'),
-introList: city.steps.map((x, i) => ({ t: x.title, d: x.ex.slice(0, 3).map((e) => e.a).join(' · '), chip: subjLabel(x.s), chipStyle: chipSt(x.s), n: String(i + 1), style: 'display:flex;gap:14px;align-items:flex-start;animation-delay:' + (0.15 + i * 0.12) + 's' })),
+introList: city.steps.map((x, i) => ({ t: x.title, d: x.ex.slice(0, 3).map((e) => e.a).join(' · '), chip: subjLabel(x.s), chipStyle: chipSt(x.s), n: String(pinfo(city.steps, i).pos), hasSec: pinfo(city.steps, i).kinds > 1 && pinfo(city.steps, i).first === i, sec: partTxt(pinfo(city.steps, i)) + ' · ' + pinfo(city.steps, i).n + L(' ขั้น', ' steps'), secStyle: "display:inline-block;padding:4px 12px;border-radius:6px;background:#1d1a14;color:#f6f1e6;font-family:'Anuphan',sans-serif;font-weight:700;font-size:13px;margin:8px 0 10px", style: 'display:flex;gap:14px;align-items:flex-start;animation-delay:' + (0.15 + i * 0.12) + 's' })),
 depart: () => { const s = this.state.learn; setL({ view: 'lesson', step: 0, seen: Object.assign({}, s.seen, { [city.id]: Math.max(s.seen[city.id] || 0, 1) }) }); },
 departLabel: 'Next →',
 boardLabel: L('บัตรโดยสาร', 'Boarding pass'),
 fromLabel: L('จาก', 'From'), toLabel: L('ถึง', 'To'), gateLabel: L('ประตู', 'Gate'), coversLabel: L('เมืองนี้มีอะไรบ้าง', 'What this city covers'),
-stepTag: L('บทเรียน', 'Lesson') + ' ' + (lr.step + 1) + ' / ' + nS + ' · ' + L('สำรวจ ', 'Explored ') + cityPct(city) + '%',
-stepChip: subjLabel(step.s), stepChipStyle: chipSt(step.s), qChip: subjLabel(q.s), qChipStyle: chipSt(q.s),
+stepTag: L('ขั้นที่', 'Step') + ' ' + pinfo(city.steps, Math.min(lr.step, nS - 1)).pos + ' / ' + pinfo(city.steps, Math.min(lr.step, nS - 1)).n + ' · ' + L('สำรวจ ', 'Explored ') + cityPct(city) + '%',
+stepChip: partTxt(pinfo(city.steps, Math.min(lr.step, nS - 1))), stepChipStyle: chipBig(step.s), qChip: partTxt(pinfo(city.quiz, Math.min(lr.qi, nQ - 1))), qChipStyle: chipBig(q.s),
 fey: fey, preview: pvw, stepTitle: step.title, stepBody: step.body.slice(0, city.track ? 9 : 1).map((t) => ({ text: t })),
 fig: (() => { const im = step.img ? this.socImgs()[step.img] : null; return im ? { has: true, src: im.u, alt: L(im.cap[0], im.cap[1]), cap: L(im.cap[0], im.cap[1]), credit: im.cr, href: im.href, creditLabel: L('ที่มาของภาพ', 'Image source'), err: (e) => { const f = e.currentTarget.closest('figure'); if (f) f.style.display = 'none'; } } : { has: false, src: '', alt: '', cap: '', credit: '', href: '', creditLabel: '', err: () => {} }; })(),
 think: step.think ? { has: true, label: L('ชวนคิด', 'Think about it'), text: step.think } : { has: false, label: '', text: '' }, stepEx: step.ex, dots: dots,
@@ -7826,7 +7838,7 @@ setL({ view: 'check', qi: 0, picked: null, right: 0, gain: first ? 20 : 0, coins
 },
 nextStepLabel: lr.step < nS - 1 ? L('ถัดไป', 'Next') : L('ไปด่านตรวจพาสปอร์ต', 'To passport control'),
 checkTag: L('ด่านตรวจพาสปอร์ต', 'Passport control') + ' · ' + (lr.qi + 1) + ' / ' + nQ,
-rvCls: this.rvIs(city.id + ':' + lr.qi) ? 'rvt rvt-on' : 'rvt', rvLabel: this.rvIs(city.id + ':' + lr.qi) ? L('✓ เก็บไว้ทวนแล้ว (แตะเพื่อเอาออก)', '✓ Saved for review (tap to remove)') : L('+ อยากทวนข้อนี้', '+ Review this one later'), rvTap: () => { this.sfx('tap'); this.rvToggle({ id: city.id + ':' + lr.qi, q: q.q, ctx: q.ctx || '', o: q.o.slice(), a: q.a, why: q.why || '', src: city.prov }); }, checkQ: q.q, hasCtx: !!q.ctx, ctx: q.ctx || '', ctxLabel: q.s === 'english' ? L('สถานการณ์ / บทสนทนา', 'SITUATION / TEXT') : L('สถานการณ์', 'SITUATION'), qNo: L('ข้อ ', 'QUESTION ') + (lr.qi + 1) + ' / ' + nQ + ' · ' + L('1 คะแนน', '1 point'), qInstr: q.s === 'english' ? L('เลือกคำตอบที่ดีที่สุดเพียงข้อเดียว', 'Choose the best answer.') : L('อ่านสถานการณ์ แล้วเลือกคำตอบที่ถูกต้องที่สุด', 'Read the situation, then choose the best answer.'), qSegs: city.quiz.map((x, i) => ({ style: 'flex:1;height:6px;border-radius:999px;background:' + (i < lr.qi ? 'var(--a1)' : (i === lr.qi ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.18)')) })), opts: opts, answered: picked !== null,
+rvCls: this.rvIs(city.id + ':' + lr.qi) ? 'rvt rvt-on' : 'rvt', rvLabel: this.rvIs(city.id + ':' + lr.qi) ? L('✓ เก็บไว้ทวนแล้ว (แตะเพื่อเอาออก)', '✓ Saved for review (tap to remove)') : L('+ อยากทวนข้อนี้', '+ Review this one later'), rvTap: () => { this.sfx('tap'); this.rvToggle({ id: city.id + ':' + lr.qi, q: q.q, ctx: q.ctx || '', o: q.o.slice(), a: q.a, why: q.why || '', src: city.prov }); }, checkQ: q.q, hasCtx: !!q.ctx, ctx: q.ctx || '', ctxLabel: q.s === 'english' ? L('สถานการณ์ / บทสนทนา', 'SITUATION / TEXT') : L('สถานการณ์', 'SITUATION'), qNo: L('ข้อ ', 'QUESTION ') + pinfo(city.quiz, Math.min(lr.qi, nQ - 1)).pos + ' / ' + pinfo(city.quiz, Math.min(lr.qi, nQ - 1)).n + ' · ' + L('1 คะแนน', '1 point'), qInstr: q.s === 'english' ? L('เลือกคำตอบที่ดีที่สุดเพียงข้อเดียว', 'Choose the best answer.') : L('อ่านสถานการณ์ แล้วเลือกคำตอบที่ถูกต้องที่สุด', 'Read the situation, then choose the best answer.'), qSegs: city.quiz.map((x, i) => ({ style: (i > 0 && x.s !== city.quiz[i - 1].s ? 'margin-left:10px;' : '') + 'flex:1;height:6px;border-radius:999px;background:' + (i < lr.qi ? 'var(--a1)' : (i === lr.qi ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.18)')) })), opts: opts, answered: picked !== null,
 checkFb: picked === null ? '' : (picked === q.a ? L('ถูกต้อง ผ่านจุดนี้', 'Correct, you may pass.') : L('ยังไม่ถูก', 'Not quite.')),
 checkFbStyle: 'border-radius:16px;padding:14px 18px;font-weight:600;color:var(--text);border:1px solid ' + (picked === q.a ? GOOD.bd : BAD.bd) + ';background:' + (picked === q.a ? GOOD.bg : BAD.bg),
 checkWhy: q.why,
