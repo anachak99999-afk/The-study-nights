@@ -7824,7 +7824,7 @@ stepTag: L('ขั้นที่', 'Step') + ' ' + pinfo(city.steps, Math.min(l
 stepChip: partTxt(pinfo(city.steps, Math.min(lr.step, nS - 1))), stepChipStyle: chipBig(step.s), qChip: partTxt(pinfo(city.quiz, Math.min(lr.qi, nQ - 1))), qChipStyle: chipBig(q.s),
 fey: fey, preview: pvw, stepTitle: step.title, stepBody: step.body.slice(0, city.track ? 9 : 1).map((t) => ({ text: t })),
 fig: (() => { const im = step.img ? this.socImgs()[step.img] : null; return im ? { has: true, src: im.u, alt: L(im.cap[0], im.cap[1]), cap: L(im.cap[0], im.cap[1]), credit: im.cr, href: im.href, creditLabel: L('ที่มาของภาพ', 'Image source'), err: (e) => { const f = e.currentTarget.closest('figure'); if (f) f.style.display = 'none'; } } : { has: false, src: '', alt: '', cap: '', credit: '', href: '', creditLabel: '', err: () => {} }; })(),
-think: step.think ? { has: true, label: L('ชวนคิด', 'Think about it'), text: step.think } : { has: false, label: '', text: '' }, stepEx: step.ex, dots: dots,
+think: { has: false, label: '', text: '' }, stepEx: step.ex, dots: dots,
 exLabel: city.track ? L('ข้อเท็จจริงสำคัญ', 'Key facts') : L('ตัวอย่าง', 'Examples'),
 hasPrev: lr.step > 0, prevStep: () => setL({ step: Math.max(0, lr.step - 1) }), prevLabel: L('ก่อนหน้า', 'Previous'),
 nextStep: () => {
