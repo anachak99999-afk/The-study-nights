@@ -433,6 +433,13 @@ html,body{scroll-behavior:auto !important;overflow-x:hidden;max-width:100%;overs
 .ex-note{font-size:13px;color:#7a6e58}
 @media (max-width:759px){.ex-paper{padding:28px 16px 22px 44px}.ex-hole{left:8px}.ex-q{font-size:19px}.ex-head{font-size:19px}.pr-body{width:260px}}
 @media (prefers-reduced-motion:reduce){.pr-sheet{animation:none;transform:none}.pr-bar b{animation:none}.ex-feed{animation:none}.pr-led{animation:none}}
+.cont-card{cursor:pointer;position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;text-align:left;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:18px;color:var(--text);background:linear-gradient(135deg,rgba(255,200,61,.16),rgba(111,182,255,.10));border:1px solid rgba(255,200,61,.45);font:inherit;transition:transform .18s,border-color .2s}
+.cont-card:hover{transform:translateY(-2px);border-color:#FFC83D}
+.cont-k{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.03em;color:#FFC83D}
+.cont-t{font-family:var(--f-disp);font-weight:800;font-size:20px;line-height:1.3}
+.cont-s{grid-column:1;font-size:14px;color:var(--muted)}
+.cont-go{grid-column:2;grid-row:2/4;align-self:center;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:#FFC83D;color:#10142f}
+.cont-bar{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:4px}.cont-bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC83D,#3DDC97)}
 .bk-wrap .pp-pre,.bk-wrap .pp-on{scale:1!important;opacity:1!important}
 .bk-extra{margin-top:12px;border-radius:12px;background:#1b2150;padding:12px;display:flex;flex-direction:column;gap:8px;--text:#F5F5FF;--muted:#C9CBE8;--dim:#A9ADD0;--line:rgba(255,255,255,.2);color:#F5F5FF;font-family:'Anuphan',sans-serif}
 .bk-extra-t{font-weight:700;font-size:13px;color:#FFC83D;letter-spacing:.02em}
@@ -1502,6 +1509,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 </div>
 
 <div class="cdw"><sc-for list="{{cdown}}" as="cd" hint-placeholder-count="2"><div class="{{cd.cls}}"><span class="cd-ring"><svg sc-camel-view-box="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"></circle><circle cx="22" cy="22" r="19" fill="none" stroke="#E8C98A" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{cd.dash}}" transform="rotate(-90 22 22)"></circle></svg><b>{{cd.n}}</b></span><span class="cd-tx"><span class="cd-nm">{{cd.name}}</span><span class="cd-sub">{{cd.sub}}</span></span></div></sc-for></div>
+<sc-if value="{{ cont.has }}" hint-placeholder-val="{{ true }}"><button type="button" class="cont-card" sc-camel-on-click="{{ cont.go }}"><span class="cont-k">{{cont.kicker}}</span><span class="cont-t">{{cont.title}}</span><span class="cont-s">{{cont.sub}}</span><span class="cont-bar"><b style="{{cont.bar}}"></b></span><span class="cont-go">{{cont.goL}} ›</span></button></sc-if>
 <div class="dayplan">
 <div class="dp-head"><div><div class="dp-title">{{dy.title}}</div><div class="dp-sub">{{dy.sub}}</div></div><div class="dp-right"><span class="dp-flame"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2.5 1.5 2.5C10.5 9 11 6 12 3z"></path></svg> {{dy.flame}}</span><button type="button" sc-camel-on-click="{{ dy.checkin }}" style="{{dy.ciStyle}}">{{dy.ciLabel}}</button></div></div>
 <div class="dp-prog"><div class="dp-bar"><div style="{{dy.barStyle}}"></div></div><span class="dp-count">{{dy.count}}</span></div>
@@ -8418,6 +8426,22 @@ close: () => { const w = this.state.wallet || {}; this.setState(Object.assign({ 
 };
 
 /* ---------- HOME ---------- */
+const cont = (() => {
+try {
+const CS = this.cities(en).filter((c) => c.no && c.no <= 14 && !c.country && /^(count|non|art|poss|kk|st|cb|kc|g[1-6])$/.test(c.id)).sort((a, b) => a.no - b.no);
+const ld = (this.state.learn && this.state.learn.lessonDone) || {};
+const done = CS.filter((c) => ld[c.id]).length, nx = CS.find((c) => !ld[c.id]);
+if (!CS.length) return { has: false };
+const pct = Math.round(100 * done / CS.length);
+return {
+has: true, kicker: done ? L('เรียนต่อจากเดิม', 'Pick up where you left off') : L('เริ่มเส้นทางแรก', 'Start your first route'),
+title: nx ? (nx.prov + ' · ' + nx.name) : L('เรียนครบทุกบทแล้ว', 'Every lesson done'),
+sub: L('เสร็จแล้ว ' + done + ' จาก ' + CS.length + ' บท', done + ' of ' + CS.length + ' lessons done'),
+bar: 'width:' + Math.max(4, pct) + '%', goL: nx ? L('ไปต่อ', 'Continue') : L('ทวนบทเรียน', 'Review lessons'),
+go: () => { this.sfx('tap'); this.setState({ tab: 'content', cmode: 'learn', learn: Object.assign({}, this.state.learn, { view: 'country' }) }); }
+};
+} catch (_) { return { has: false }; }
+})();
 const homeNews = subjectIds.map((id) => ({
 subject: id === 'social' ? (en ? 'Social Studies' : 'สังคมศึกษา') : 'English',
 cat: DAYS[0][id].cat,
@@ -8772,6 +8796,7 @@ todayText: todayText,
 xp: xp,
 coins: this.state.learn.coins,
 streak: streak,
+cont: cont,
 ringOffset: String(314.16 * (1 - pct)),
 thBtn: segBtn(!en),
 enBtn: segBtn(en),
