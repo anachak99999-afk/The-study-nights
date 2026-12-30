@@ -90,7 +90,9 @@ window.STN_PAY = window.STN_PAY || {
 <meta name="description" content="The Study Night เว็บฝึกอ่านข่าวและทำโจทย์แนว O-NET / A-Level สองภาษา ไทย-อังกฤษ สำหรับเด็กและวัยรุ่น บทเรียนบนลูกโลก เกมฝึกคิด ไม่มีโฆษณา">
 <meta name="theme-color" content="#0b1033">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex,noai,noimageai">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="GPTBot" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Study Night">
 <meta property="og:title" content="The Study Night · ฝึกอ่าน ทำโจทย์ ใต้ท้องฟ้ายามค่ำ">
@@ -440,6 +442,12 @@ html,body{scroll-behavior:auto !important;overflow-x:hidden;max-width:100%;overs
 .cont-s{grid-column:1;font-size:14px;color:var(--muted)}
 .cont-go{grid-column:2;grid-row:2/4;align-self:center;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:#FFC83D;color:#10142f}
 .cont-bar{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:4px}.cont-bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFC83D,#3DDC97)}
+/* plain day-plan card (no racing stripes / corner brackets) */
+[data-tab] .dayplan{background:var(--u-card)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:20px!important;box-shadow:0 18px 36px -24px rgba(0,0,0,.7)!important}
+.dp-bar{height:10px!important;border-radius:99px!important;background:rgba(255,255,255,.12)!important;border:0!important}
+.dp-bar>div{background-image:linear-gradient(90deg,#FFC83D,#3DDC97)!important;border-radius:99px!important;box-shadow:none!important}
+.dp-bar::after{display:none!important}
+.dp-count,.dp-flame{letter-spacing:0!important}.dp-count{color:var(--text)!important;text-shadow:none!important}
 .bk-wrap .pp-pre,.bk-wrap .pp-on{scale:1!important;opacity:1!important}
 .bk-extra{margin-top:12px;border-radius:12px;background:#1b2150;padding:12px;display:flex;flex-direction:column;gap:8px;--text:#F5F5FF;--muted:#C9CBE8;--dim:#A9ADD0;--line:rgba(255,255,255,.2);color:#F5F5FF;font-family:'Anuphan',sans-serif}
 .bk-extra-t{font-weight:700;font-size:13px;color:#FFC83D;letter-spacing:.02em}
@@ -1337,6 +1345,14 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 .dp-count,.dp-flame,.cd-ring b{font-family:var(--f-num)}
 .dp-flame{background:rgba(255,122,26,.12)!important;border-color:rgba(255,122,26,.55)!important;border-radius:6px!important}
 .dp-claim{background:linear-gradient(135deg,#ff9a1f,#ff5a1f)!important;box-shadow:0 0 22px rgba(255,122,26,.5),0 5px 0 rgba(0,0,0,.3)!important}
+/* plain tonight-plan card (no racing/garage pattern) */
+[data-tab] .dayplan{background:var(--u-card)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:20px!important;box-shadow:0 18px 36px -24px rgba(0,0,0,.7)!important}
+.dp-bar{height:10px!important;border-radius:99px!important;border:0!important;background:rgba(255,255,255,.12)!important}
+.dp-bar>div{border-radius:99px!important;background-image:linear-gradient(90deg,#FFC83D,#3DDC97)!important;box-shadow:none!important}
+.dp-bar::after{display:none!important}
+.dp-count{color:var(--text)!important;text-shadow:none!important;font-family:'Anuphan',sans-serif!important;letter-spacing:0!important}
+.dp-flame{border-radius:999px!important;font-family:'Anuphan',sans-serif!important;letter-spacing:0!important}
+.dp-claim{background:#FFC83D!important;color:#10142f!important;box-shadow:none!important;border-radius:999px!important}
 
 .rvhome.rvhome-calm{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.2);box-shadow:none;animation:none}
 .rvhome.rvhome-calm .rvh-ic{background:rgba(255,255,255,.12);width:42px;height:42px}.rvhome.rvhome-calm .rvh-tx b{font-size:16px}.rvhome.rvhome-calm .rvh-tx small{color:#b9bde0}
