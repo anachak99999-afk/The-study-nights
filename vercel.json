@@ -33,7 +33,7 @@
         },
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+          "value": "noai, noimageai"
         }
       ]
     },
