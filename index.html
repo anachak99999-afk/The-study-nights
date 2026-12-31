@@ -456,6 +456,7 @@ html,body{scroll-behavior:auto !important;overflow-x:hidden;max-width:100%;overs
 .dp-seg b{font-size:15px;color:var(--text)}.dp-seg.on i{background:#3DDC97}.dp-seg.on span{color:#3DDC97}
 .dp-prog .dp-bar{display:none}
 [data-tabbar]{left:50%!important;right:auto!important;transform:translateX(-50%);width:calc(100% - 20px);max-width:560px;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:30px;background:rgba(20,20,52,.88)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);padding-bottom:0!important}
+[data-tab] .bk-wrap textarea.bk-note,.bk-wrap textarea.bk-note{background:rgba(255,248,201,.8)!important;color:#1f2a6b!important;-webkit-text-fill-color:#1f2a6b}
 .bk-wrap .pp-pre,.bk-wrap .pp-on{scale:1!important;opacity:1!important}
 .bk-extra{margin-top:12px;border-radius:12px;background:#1b2150;padding:12px;display:flex;flex-direction:column;gap:8px;--text:#F5F5FF;--muted:#C9CBE8;--dim:#A9ADD0;--line:rgba(255,255,255,.2);color:#F5F5FF;font-family:'Anuphan',sans-serif}
 .bk-extra-t{font-weight:700;font-size:13px;color:#FFC83D;letter-spacing:.02em}
@@ -5150,7 +5151,7 @@ if (!code || i < 0) { this.sfx('bad'); this.setState({ wallet: Object.assign({},
 const h = Object.assign({}, hist[i]); delete h.p; h.at = new Date().toISOString(); hist[i] = h;
 try { document.getElementById('stnCode').value = ''; } catch (x) {}
 this.sfx('win');
-if (h.d) { const g = Math.floor(h.a / 10); this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + g }), wallet: Object.assign({}, w0, { hist: hist, msg: L('ขอบคุณที่โดเนต! +', 'Thank you for donating! +') + g + ' 🪙' }) }); return; }
+if (h.d) { const g = Math.floor(h.a / 10); this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + g }), wallet: Object.assign({}, w0, { hist: hist, msg: L('ขอบคุณที่โดเนต! +', 'Thank you for donating! +') + g + '' }) }); return; }
 this.setState({ wallet: Object.assign({}, w0, { bal: (w0.bal || 0) + h.a, hist: hist, msg: L('เติมเงิน ', 'Added ') + '฿' + h.a + L(' เข้าบัญชีแล้ว ✓', ' to your account ✓') }) });
 }
 copyText(key, text) {
@@ -5179,7 +5180,7 @@ const amts = [20, 50, 100, 300].map((a) => ({ label: baht(a), sub: subs[a], cls:
 const items = [
 { id: 'plus30', icon: '⭐', name: L('Plus 30 วัน', 'Plus · 30 days'), sub: L('ทุกจังหวัด/ประเทศฟรี · เหรียญรายวัน ×2', 'All provinces/countries free · double daily coins'), price: 59 },
 { id: 'season', icon: '🎓', name: L('บัตรฤดูสอบ TCAS70', 'TCAS70 season pass'), sub: L('Plus ใช้ได้ถึง ' + fmtD(SEASON_END) + ' (วันสอบ A-Level)', 'Plus until ' + fmtD(SEASON_END) + ' (A-Level exam days)'), price: 199 },
-{ id: 'c50', icon: '🪙', name: L('50 เหรียญ', '50 coins'), sub: L('ใช้ซื้อตั๋วบินเข้าจังหวัด', 'For province flights'), price: 19, coins: 50 },
+{ id: 'c50', icon: '', name: L('50 เหรียญ', '50 coins'), sub: L('ใช้ซื้อตั๋วบินเข้าจังหวัด', 'For province flights'), price: 19, coins: 50 },
 { id: 'c150', icon: '💰', name: L('150 เหรียญ', '150 coins'), sub: L('ยอดนิยม', 'Popular'), price: 49, coins: 150 },
 { id: 'c400', icon: '💎', name: L('400 เหรียญ', '400 coins'), sub: L('คุ้มสุด', 'Best value'), price: 99, coins: 400 }
 ].map((it) => ({ icon: it.icon, name: it.name, sub: it.sub, price: baht(it.price), cls: w.bal >= it.price ? 'wl-item' : 'wl-item wl-short',
@@ -5210,8 +5211,8 @@ const slip = this._slip && this._slip.ref === w.ref ? this._slip : null;
 const cp = (k, def) => (w.copied === k ? L('คัดลอกแล้ว ✓', 'Copied ✓') : def);
 return {
 title: isDon ? L('โดเนตให้ทีมพัฒนา', 'Donate to the team') : L('กระเป๋าเงิน', 'Wallet'),
-isDon: isDon, notDon: !isDon, donAmt: baht(w.amt || 0), donK: L('ยอดโดเนต', 'Donation'), donGift: L('ของขวัญ: ', 'Your gift: ') + gift + ' 🪙', donThanks: L('ทุกบาทช่วยให้ทีมทำบทเรียนและโจทย์ใหม่ได้ต่อ ขอบคุณมากนะ', 'Every baht helps the team keep making lessons and questions. Thank you!'), donSwitchL: L('เปลี่ยนเป็นเติมเงินเข้ากระเป๋า', 'Switch to a wallet top-up'), donSwitch: () => setW({ kind: '', step: '', msg: '' }),
-balLabel: L('เงินในบัญชี', 'Account balance'), bal: baht(w.bal || 0), coins: '🪙 ' + (st.learn.coins || 0),
+isDon: isDon, notDon: !isDon, donAmt: baht(w.amt || 0), donK: L('ยอดโดเนต', 'Donation'), donGift: L('ของขวัญ: ', 'Your gift: ') + gift + L(' เหรียญ', ' coins'), donThanks: L('ทุกบาทช่วยให้ทีมทำบทเรียนและโจทย์ใหม่ได้ต่อ ขอบคุณมากนะ', 'Every baht helps the team keep making lessons and questions. Thank you!'), donSwitchL: L('เปลี่ยนเป็นเติมเงินเข้ากระเป๋า', 'Switch to a wallet top-up'), donSwitch: () => setW({ kind: '', step: '', msg: '' }),
+balLabel: L('เงินในบัญชี', 'Account balance'), bal: baht(w.bal || 0), coins: '' + (st.learn.coins || 0),
 proLine: pro ? (p.until ? L('⭐ Plus ถึง ', '⭐ Plus until ') + fmtD(p.until) : L('⭐ Plus เปิดอยู่', '⭐ Plus active')) : L('ยังไม่มี Plus', 'No Plus yet'),
 proCls: pro ? 'wchip-pro' : 'wchip',
 canUse: !cloudOn || cl,
@@ -5342,7 +5343,7 @@ pro: pro,
 noPro: !pro,
 proTitle: 'Study Night Plus',
 proPitch: L('ปลดล็อกทุกจังหวัดและประเทศฟรี เหรียญรายวันคูณ 2 และช่วยให้ทีมทำโจทย์ใหม่ทุกสัปดาห์', 'Every province and country free, double daily coins, and you help the team write new questions every week.'),
-proPerks: [L('🌏 เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', '🌏 Every province and country free, no coins'), L('🪙 เหรียญเช็กอินและโบนัสรายวัน ×2', '🪙 Double check-in and daily bonus coins'), L('⭐ ป้าย PRO ข้างชื่อ', '⭐ PRO badge next to your coins'), L('💛 ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', '💛 Funds servers and new questions')].map((x) => ({ t: x })),
+proPerks: [L('🌏 เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', '🌏 Every province and country free, no coins'), L('เหรียญเช็กอินและโบนัสรายวัน ×2', ' Double check-in and daily bonus coins'), L('⭐ ป้าย PRO ข้างชื่อ', '⭐ PRO badge next to your coins'), L('💛 ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', '💛 Funds servers and new questions')].map((x) => ({ t: x })),
 proPrice: L('฿59 / 30 วัน', '฿59 / 30 days'),
 proCta: L('ดู Plus', 'See Plus'),
 proOpen: () => { this.sfx('tap'); this.setState({ topup: Object.assign({}, this.state.topup, { open: true }) }); },
@@ -7766,7 +7767,7 @@ btn: c.soon ? (c.track ? L('บทนี้กำลังจัดทำ', 'Thi
 style: 'cursor:pointer;text-align:left;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;color:var(--text);background:var(--glass);border:1px solid var(--line);box-shadow:0 6px 0 rgba(0,0,0,0.26);opacity:' + (dim ? 0.6 : 1),
 pct: String(cityPct(c)), pctLabel: c.soon ? '' : L('สำรวจแล้ว ', 'Explored ') + cityPct(c) + '%',
 barO: bar(cityPct(c)).o, barI: bar(cityPct(c)).i,
-ticket: c.soon || lr.paid[c.id] ? (c.soon ? '' : L('ซื้อตั๋วแล้ว · ขึ้นเครื่องฟรี', 'Ticket owned · fly free')) : L('ตั๋วบิน ', 'Flight ') + cost(c) + ' 🪙',
+ticket: c.soon || lr.paid[c.id] ? (c.soon ? '' : L('ซื้อตั๋วแล้ว · ขึ้นเครื่องฟรี', 'Ticket owned · fly free')) : L('ตั๋วบิน ', 'Flight ') + cost(c) + '',
 oldPrice: !c.soon && !lr.paid[c.id] && saleCity && c.id === saleCity.id ? String(price(c)) : '',
 oldStyle: 'text-decoration:line-through;color:var(--dim);font-size:13px;display:' + (!c.soon && !lr.paid[c.id] && saleCity && c.id === saleCity.id ? 'inline' : 'none'),
 saleStyle: 'display:' + (!c.soon && saleCity && c.id === saleCity.id ? 'inline-flex' : 'none') + ';background:#FF4D6D;color:#fff;border-radius:999px;padding:3px 12px;font-family:\'Anuphan\',sans-serif;font-weight:700;font-size:12px;animation:pulseS 1.6s ease-in-out infinite alternate',
@@ -7807,10 +7808,10 @@ chip: gOpen ? LP('เปิดแล้ว', 'Open') : LP('ล็อก', 'Locke
 ask: gOpen ? LP('เข้าไปดูไหม?', 'Come in and take a look?') : LP('ยังล็อกอยู่', 'Still locked'),
 lockedText: LP('ประเทศนี้จะเปิดเมื่อบทเรียนพร้อม ลองแตะประเทศอื่นก่อนนะ', 'This country opens when its unit is ready. Try another one for now.'),
 priceLabel: nbCity ? LP('ค่าเข้า', 'Entry') : LP('ตั๋วบินแต่ละจังหวัด', 'Flight per province'),
-priceValue: nbCity ? LP('ฟรี', 'Free') : (this.isPro() ? LP('ฟรีสำหรับ Pro', 'Free with Pro') : gMin + '–' + gMax + ' 🪙'),
+priceValue: nbCity ? LP('ฟรี', 'Free') : (this.isPro() ? LP('ฟรีสำหรับ Pro', 'Free with Pro') : gMin + '–' + gMax + ''),
 hasSale: gHasSale,
 saleTitle: gHasSale ? ((CP.find((x) => x.id === saleCity.id) || saleCity).prov) + LP(' มีส่วนลดใจดี 50%', ' has a friendly 50% discount') : '',
-saleLine: gHasSale ? price(saleCity) + ' 🪙 → ' + cost(saleCity) + ' 🪙' : '',
+saleLine: gHasSale ? price(saleCity) + ' เหรียญ → ' + cost(saleCity) + '' : '',
 enterLabel: LP('เข้าประเทศ', 'Enter country'),
 advLabel: gTarget ? LP('ลองผจญภัยที่ ', 'Try the adventure in ') + ((CP.find((x) => x.id === gTarget.id) || gTarget).prov) : '',
 closeLabel: LP('ไว้ก่อน', 'Not now'),
@@ -7837,8 +7838,8 @@ pctLabel: popCard.pctLabel, barO: popCard.barO, barI: popCard.barI,
 canGo: !popCity.soon, soon: !!popCity.soon, soonText: L('จังหวัดนี้กำลังจะมา รอโจทย์ของคุณอยู่', 'This province is coming soon. Waiting for your questions.'),
 isSale: popSale, cardCls: '', saleBadge: L('ลด 50%', '50% off'),
 priceLabel: L('ตั๋วบิน', 'Flight ticket'),
-oldPrice: price(popCity) + ' 🪙',
-nowPrice: lr.paid[popCity.id] ? L('ซื้อตั๋วแล้ว · ขึ้นเครื่องฟรี', 'Ticket owned · fly free') : cost(popCity) + ' 🪙',
+oldPrice: price(popCity) + '',
+nowPrice: lr.paid[popCity.id] ? L('ซื้อตั๋วแล้ว · ขึ้นเครื่องฟรี', 'Ticket owned · fly free') : cost(popCity) + '',
 nowStyle: "font-family:'Anuphan',sans-serif;font-weight:700;font-size:" + (lr.paid[popCity.id] ? 15 : 24) + 'px;color:var(--text)',
 saleText: L('ส่วนลดใจดีสำหรับจังหวัดนี้ จังหวัดอื่นก็จะได้ส่วนลดในวันอื่นๆ เหมือนกัน ไม่ต้องรีบนะ', 'A friendly discount for this province. Other provinces get theirs on other days, so there is no rush.'),
 btn: popCard.btn,
@@ -7862,7 +7863,7 @@ const tbPick = tbDone ? lr.tb[tbKey] : null;
 const fey = fstep && gdd ? {
 has: true, name: gdd[0], role: gdd[1], portrait: this.portrait(gdd[2], true),
 hook: fstep.hook, kid: fstep.kid, analogy: fstep.analogy, gap: fstep.gap,
-sayLabel: gdd[0] + ' ชวนคิด',
+sayLabel: gdd[0] + ':',
 kidLabel: 'สรุปไปเลย', anLabel: 'ภาพเปรียบ', gapLabel: 'ข้อควรระวัง',
 tbLabel: 'ถึงตาคุณ · ลองสอนกลับ', tbQ: fstep.tb.q,
 tbOpts: fstep.tb.o.map((txt, i) => {
@@ -8027,9 +8028,9 @@ exploreTitle: isSoc ? L('คุณเรียนสาระนี้ไปแ�
 totBarO: bar(totalPct).o, totBarI: bar(totalPct).i,
 coinsLabel: L('เหรียญของคุณ', 'Your coins'), coinsVal: String(lr.coins),
 saleBanner: saleCity ? saleCity.prov + L(' ลดราคาอยู่! 50%', ' is on sale! 50% off') : '',
-saleSub: saleCity ? L('ตั๋วบินปกติ ', 'Flight normally ') + price(saleCity) + ' 🪙 → ' + cost(saleCity) + ' 🪙 · ' + L('เปลี่ยนเมืองทุกวัน', 'new city every day') : '',
+saleSub: saleCity ? L('ตั๋วบินปกติ ', 'Flight normally ') + price(saleCity) + ' เหรียญ → ' + cost(saleCity) + ' เหรียญ · ' + L('เปลี่ยนเมืองทุกวัน', 'new city every day') : '',
 earnHint: L('เก็บเหรียญ: จบบทเรียน +20 · ตอบถูก +5 ต่อข้อ · ได้ตราประทับครั้งแรก +50', 'Earn coins: finish a lesson +20 · each right answer +5 · first stamp +50'),
-gainText: L('เหรียญรอบนี้ +', 'Coins this run +') + lr.gain + ' 🪙 · ' + L('คงเหลือ ', 'Balance ') + lr.coins + ' 🪙',
+gainText: L('เหรียญรอบนี้ +', 'Coins this run +') + lr.gain + ' เหรียญ · ' + L('คงเหลือ ', 'Balance ') + lr.coins + '',
 noteTitle: noteTitle, noteText: noteText, noteOpen: noteOpen, noteLocked: noteLocked,
 enterThai: () => setL({ view: 'country', warn: false }),
 enterLabel: nbCity ? L('เข้า' + U[sel].name + ' · เริ่มบทเรียน', 'Enter ' + U[sel].name + ' · start the lesson') : L('เข้าประเทศไทย · สำรวจแล้ว ', 'Enter Thailand · Explored ') + totalPct + '%',
@@ -8437,13 +8438,13 @@ const m = homeMeta[n.id] || ['', ''];
 return { d: n.d, cls: n.id === 'manifest' ? 'cosmic' : '', name: t.navFull[i], sum: m[0], stat: m[1] + ' →', isManifest: n.id === 'manifest', isContent: n.id === 'content', isMission: n.id === 'mission', isSupport: n.id === 'support', isAccount: n.id === 'account', go: () => { this.sfx('tap'); this.setState({ tab: n.id }); } };
 })
 };
-const packs = [[50, '🪙', LU('เริ่มต้น', 'Starter'), '฿19'], [150, '💰', LU('ยอดนิยม', 'Popular'), '฿49'], [400, '💎', LU('คุ้มสุด', 'Best value'), '฿99']];
+const packs = [[50, '', LU('เริ่มต้น', 'Starter'), '฿19'], [150, '💰', LU('ยอดนิยม', 'Popular'), '฿49'], [400, '💎', LU('คุ้มสุด', 'Best value'), '฿99']];
 const tp = {
 open: !!this.state.topup.open,
 title: LU('เติมเหรียญ', 'Top up coins'), openLabel: LU('เติมเหรียญ', 'Top up coins'), closeLabel: LU('ปิด', 'Close'),
 balance: lrn.coins,
 demo: LU('โหมดทดลอง: ยังไม่ได้เชื่อมระบบชำระเงินจริง การกดรับเหรียญตอนนี้ไม่ตัดเงิน และเป็นเหรียญทดลอง ราคาเป็นตัวอย่าง', 'Demo mode: no real payment is connected. Tapping gives free test coins and charges nothing. Prices are examples.'),
-packs: packs.map((k) => ({ icon: k[1], coins: '+' + k[0] + ' 🪙', tag: k[2] + ' · ' + LU('ราคาตัวอย่าง ', 'example price ') + k[3], cta: LU('รับเหรียญทดลอง', 'Get test coins'),
+packs: packs.map((k) => ({ icon: k[1], coins: '+' + k[0] + (en ? ' coins' : ' เหรียญ'), tag: k[2] + ' · ' + LU('ราคาตัวอย่าง ', 'example price ') + k[3], cta: LU('รับเหรียญทดลอง', 'Get test coins'),
 style: "cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 18px;border-radius:20px;color:var(--text);background:var(--glass);border:1px solid var(--line);box-shadow:0 5px 0 rgba(0,0,0,0.28)",
 buy: () => { const c0 = this.state.learn; this.sfx('win'); this.setState({ learn: Object.assign({}, c0, { coins: c0.coins + k[0] }), topup: { open: true, last: LU('เพิ่ม ', 'Added ') + k[0] + LU(' เหรียญทดลองแล้ว', ' test coins') } }); } })),
 hasLast: !!this.state.topup.last, last: this.state.topup.last,
@@ -9062,7 +9063,7 @@ return {
 isList: !cur, isDetail: !!cur, back: go(''),
 title: L('ซัพพอร์ต', 'Support'), sub: L('ช่วยให้ The Study Night ได้ไปต่อ บอกเราเมื่อเจอปัญหา หรือส่งไอเดียมาได้ ทุกคนใช้เว็บฟรีได้เหมือนเดิม', 'Help The Study Night keep going, tell us about problems, or send ideas. The site stays free for everyone.'),
 donTitle: L('โดเนตให้ทีมพัฒนา', 'Donate to the team'), hotL: L('ยอดนิยม', 'Popular'),
-amts: [20, 50, 100, 200].map((a) => ({ label: baht(a), sub: L('รับ ', 'Get ') + Math.floor(a / 10) + ' 🪙', hot: a === 50, cls: 'sp-amt' + (a === 50 ? ' hot' : '') + (!ownN && (S.amount || 50) === a ? ' on' : ''), pick: () => { this.sfx('tap'); try { document.getElementById('spCustom').value = ''; } catch (x) {} this.setState({ amount: a, spCustom: '', spErr: '' }); } })),
+amts: [20, 50, 100, 200].map((a) => ({ label: baht(a), sub: L('รับ ', 'Get ') + Math.floor(a / 10) + L(' เหรียญ', ' coins'), hot: a === 50, cls: 'sp-amt' + (a === 50 ? ' hot' : '') + (!ownN && (S.amount || 50) === a ? ' on' : ''), pick: () => { this.sfx('tap'); try { document.getElementById('spCustom').value = ''; } catch (x) {} this.setState({ amount: a, spCustom: '', spErr: '' }); } })),
 ownL: L('หรือใส่จำนวนเอง', 'Or type your own amount'), ownPh: L('เช่น 80', 'e.g. 80'), own: own,
 onOwn: (e) => this.setState({ spCustom: e && e.target ? String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 5) : '', spErr: '' }),
 gift: L('ทุก ฿10 รับ 1 เหรียญเป็นของขวัญ · ครั้งนี้ได้ ', 'Every ฿10 gives you 1 coin · this time you get ') + gift + L(' เหรียญ', gift === 1 ? ' coin' : ' coins'),
@@ -9099,7 +9100,7 @@ this._tuBusy = false;
 async claimCoins() {
 try {
 const n = await this.rpc('claim_coins');
-if (n > 0) { const en = this.state.lang === 'en'; this.sfx('win'); this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + n }), wallet: Object.assign({}, this.state.wallet, { msg: (en ? 'Thank you for donating! +' : 'ขอบคุณที่โดเนต! +') + n + ' 🪙' }) }); }
+if (n > 0) { const en = this.state.lang === 'en'; this.sfx('win'); this.setState({ learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + n }), wallet: Object.assign({}, this.state.wallet, { msg: (en ? 'Thank you for donating! +' : 'ขอบคุณที่โดเนต! +') + n + '' }) }); }
 } catch (x) {}
 }
 foundVals(en) {
