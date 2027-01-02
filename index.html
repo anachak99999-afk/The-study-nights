@@ -457,6 +457,30 @@ html,body{scroll-behavior:auto !important;overflow-x:hidden;max-width:100%;overs
 .dp-prog .dp-bar{display:none}
 [data-tabbar]{left:50%!important;right:auto!important;transform:translateX(-50%);width:calc(100% - 20px);max-width:560px;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:30px;background:rgba(20,20,52,.88)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);padding-bottom:0!important}
 [data-tab] .bk-wrap textarea.bk-note,.bk-wrap textarea.bk-note{background:rgba(255,248,201,.8)!important;color:#1f2a6b!important;-webkit-text-fill-color:#1f2a6b}
+/* find-my-route card */
+.fr-card{box-sizing:border-box;width:100%;padding:20px 20px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(111,182,255,.14),rgba(255,122,84,.08));border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:10px;color:var(--text)}
+.fr-k{font-size:12px;font-weight:700;letter-spacing:.04em;color:#FF9A7A}
+.fr-h{font-family:var(--f-disp);font-weight:800;font-size:26px;line-height:1.2;text-wrap:balance}
+.fr-in{box-sizing:border-box;width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#10142f;font:inherit;font-size:16px}
+.fr-lab{font-size:13px;color:var(--muted)}
+.fr-row{display:flex;gap:8px;flex-wrap:wrap}
+.fr-opt{cursor:pointer;padding:10px 16px;min-height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-weight:600;font-size:15px}
+.fr-opt.on{background:#fff;color:#10142f;border-color:#fff}
+.fr-go{cursor:pointer;padding:14px 18px;min-height:48px;border-radius:14px;border:0;background:linear-gradient(135deg,#FF7A54,#FF5A3A);color:#fff;font:inherit;font-weight:800;font-size:16px}
+.fr-priv{font-size:12px;color:var(--muted);text-align:right}
+.fr-load{align-items:center;text-align:center;min-height:250px;justify-content:center;position:relative}
+.fr-orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8fd0ff,#1c5fb8 55%,#07183d);box-shadow:0 0 40px rgba(90,170,255,.45),inset -12px -10px 24px rgba(0,0,0,.5);position:relative;overflow:hidden;animation:frSpin 6s linear infinite}
+.fr-orb i{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 18px,rgba(120,200,120,.35) 18px 30px,transparent 30px 52px);mix-blend-mode:screen;opacity:.6;animation:frDrift 3s linear infinite}
+@keyframes frSpin{to{transform:rotate(360deg)}}@keyframes frDrift{to{transform:translateX(52px)}}
+.fr-caps{position:relative;height:28px;width:100%}.fr-c{position:absolute;left:0;right:0;font-family:var(--f-hand);font-size:20px;opacity:0;animation:frCap 1s ease forwards}
+.fr-c3{animation-delay:2s;animation-fill-mode:both}
+@keyframes frCap{0%{opacity:0;transform:translateY(8px)}25%,100%{opacity:1;transform:none}}
+.fr-c1,.fr-c2{animation:frCap2 1s ease both}.fr-c2{animation-delay:1s}@keyframes frCap2{0%{opacity:0;transform:translateY(8px)}25%,80%{opacity:1;transform:none}100%{opacity:0}}
+.fr-bar{width:70%;height:4px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}.fr-bar b{display:block;height:100%;background:#FF7A54;animation:prBar 3s linear forwards}
+.fr-skip{position:absolute;right:10px;bottom:6px;cursor:pointer;background:transparent;border:0;color:var(--muted);font-size:22px}
+.fr-big{font-family:var(--f-disp);font-weight:800;font-size:30px;line-height:1.2;text-wrap:balance;animation:exFeed .7s both}
+.fr-tip{font-size:16px;line-height:1.55;color:var(--muted)}.fr-plan{font-size:14px;color:#3DDC97;font-weight:700}
+@media (prefers-reduced-motion:reduce){.fr-orb,.fr-orb i,.fr-c,.fr-bar b,.fr-big{animation:none}.fr-c1,.fr-c2{display:none}.fr-c3{opacity:1}}
 .bk-wrap .pp-pre,.bk-wrap .pp-on{scale:1!important;opacity:1!important}
 .bk-extra{margin-top:12px;border-radius:12px;background:#1b2150;padding:12px;display:flex;flex-direction:column;gap:8px;--text:#F5F5FF;--muted:#C9CBE8;--dim:#A9ADD0;--line:rgba(255,255,255,.2);color:#F5F5FF;font-family:'Anuphan',sans-serif}
 .bk-extra-t{font-weight:700;font-size:13px;color:#FFC83D;letter-spacing:.02em}
@@ -1535,6 +1559,13 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 
 <div class="cdw"><sc-for list="{{cdown}}" as="cd" hint-placeholder-count="2"><div class="{{cd.cls}}"><span class="cd-ring"><svg sc-camel-view-box="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"></circle><circle cx="22" cy="22" r="19" fill="none" stroke="#E8C98A" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{cd.dash}}" transform="rotate(-90 22 22)"></circle></svg><b>{{cd.n}}</b></span><span class="cd-tx"><span class="cd-nm">{{cd.name}}</span><span class="cd-sub">{{cd.sub}}</span></span></div></sc-for></div>
 <sc-if value="{{ cont.has }}" hint-placeholder-val="{{ true }}"><button type="button" class="cont-card" sc-camel-on-click="{{ cont.go }}"><span class="cont-k">{{cont.kicker}}</span><span class="cont-t">{{cont.title}}</span><span class="cont-s">{{cont.sub}}</span><span class="cont-bar"><b style="{{cont.bar}}"></b></span><span class="cont-go">{{cont.goL}} ›</span></button></sc-if>
+<sc-if value="{{ fr.isForm }}" hint-placeholder-val="{{ true }}"><div class="fr-card"><div class="fr-k">{{fr.kicker}}</div><div class="fr-h">{{fr.head}}</div>
+<input class="fr-in" type="text" maxlength="24" value="{{ fr.nameV }}" placeholder="{{fr.namePh}}" sc-camel-on-change="{{ fr.onName }}"/>
+<div class="fr-lab">{{fr.focusL}}</div><div class="fr-row"><sc-for list="{{fr.focusOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" sc-camel-on-click="{{ o.pick }}">{{o.label}}</button></sc-for></div>
+<div class="fr-lab">{{fr.minsL}}</div><div class="fr-row"><sc-for list="{{fr.minsOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" sc-camel-on-click="{{ o.pick }}">{{o.label}}</button></sc-for></div>
+<button type="button" class="fr-go" sc-camel-on-click="{{ fr.start }}">{{fr.goForm}} →</button><div class="fr-priv">{{fr.priv}}</div></div></sc-if>
+<sc-if value="{{ fr.isLoad }}" hint-placeholder-val="{{ false }}"><div class="fr-card fr-load" aria-live="polite"><div class="fr-orb"><i></i></div><div class="fr-caps"><span class="fr-c fr-c1">{{fr.c1}}</span><span class="fr-c fr-c2">{{fr.c2}}</span><span class="fr-c fr-c3">{{fr.c3}}</span></div><div class="fr-bar"><b></b></div><button type="button" class="fr-skip" sc-camel-on-click="{{ fr.skip }}">›</button></div></sc-if>
+<sc-if value="{{ fr.isRes }}" hint-placeholder-val="{{ false }}"><div class="fr-card fr-res"><div class="fr-k">{{fr.resK}}</div><div class="fr-big">{{fr.resT}}</div><div class="fr-tip">{{fr.resTip}}</div><div class="fr-plan">{{fr.plan}}</div><div class="fr-row"><button type="button" class="fr-go" sc-camel-on-click="{{ fr.go }}">{{fr.goL}} →</button><button type="button" class="fr-opt" sc-camel-on-click="{{ fr.again }}">{{fr.againL}}</button></div></div></sc-if>
 <div class="dayplan">
 <div class="dp-head"><div><div class="dp-title">{{dy.title}}</div><div class="dp-sub">{{dy.sub}}</div></div><div class="dp-right"><span class="dp-flame"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2.5 1.5 2.5C10.5 9 11 6 12 3z"></path></svg> {{dy.flame}}</span><button type="button" sc-camel-on-click="{{ dy.checkin }}" style="{{dy.ciStyle}}">{{dy.ciLabel}}</button></div></div>
 <div class="dp-prog"><div class="dp-bar"><div style="{{dy.barStyle}}"></div></div><span class="dp-count">{{dy.count}}</span></div>
@@ -8469,6 +8500,35 @@ go: () => { this.sfx('tap'); this.setState({ tab: 'content', cmode: 'learn', lea
 };
 } catch (_) { return { has: false }; }
 })();
+const fr = (() => {
+try {
+const f = this.state.fr || {}, stp = f.step || 'form', focus = f.focus || 'both', mins = f.mins || 20;
+const nm = (f.name !== undefined ? f.name : ((this.state.username && this.state.username !== 'Player01') ? this.state.username : '')).trim();
+const setFr = (patch) => this.setState({ fr: Object.assign({}, this.state.fr || {}, patch) });
+const CS = this.cities(en).filter((c) => c.no && c.no <= 14 && !c.country && /^(count|non|art|poss|kk|st|cb|kc|g[1-6])$/.test(c.id)).sort((a, b) => a.no - b.no);
+const ld = (this.state.learn && this.state.learn.lessonDone) || {};
+const left = CS.filter((c) => !ld[c.id]);
+const pickC = (focus === 'en' ? left.find((c) => /^g[1-6]$/.test(c.id)) : null) || left[0] || CS[0];
+const perWk = mins <= 10 ? 2 : mins <= 20 ? 4 : 7, wks = Math.max(1, Math.ceil(Math.max(1, left.length) / perWk));
+const opt = (key, val, label, cur) => ({ label: label, cls: 'fr-opt' + (cur === val ? ' on' : ''), pick: () => { this.sfx('tap'); setFr({ [key]: val }); } });
+const tip = focus === 'en' ? L('เน้นอังกฤษ: ไล่ไวยากรณ์ไปทีละบท แล้วค่อยวนกลับมาทำข้อสอบ', 'English first: grammar one lesson at a time, then loop back for the exam.') : focus === 'soc' ? L('เน้นสังคม: เรียนเป็นเรื่องราวของแต่ละจังหวัด แล้วทวนด้วยข่าวประจำวัน', 'Social first: learn each province as a story, then review with the daily news.') : L('ครบทั้งคู่: อังกฤษก่อนแล้วตามด้วยสังคม ในบทเดียวกัน', 'Both: English first, then social, inside the same lesson.');
+return {
+isForm: stp === 'form', isLoad: stp === 'load', isRes: stp === 'res',
+kicker: L('หาเส้นทางเรียนของเธอ', 'Find your study route'), head: L('คืนนี้ควรเรียนอะไรดี?', 'What should you study tonight?'),
+nameV: nm, namePh: L('ชื่อเล่น', 'Nickname'), onName: (e) => setFr({ name: e && e.target ? e.target.value : '' }),
+focusL: L('อยากเน้นอะไร', 'Focus'), minsL: L('เวลาต่อวัน', 'Time per day'),
+focusOpts: [opt('focus', 'both', L('ทั้งคู่', 'Both'), focus), opt('focus', 'en', 'English', focus), opt('focus', 'soc', L('สังคม', 'Social'), focus)],
+minsOpts: [opt('mins', 10, L('10 นาที', '10 min'), mins), opt('mins', 20, L('20 นาที', '20 min'), mins), opt('mins', 40, L('40 นาที', '40 min'), mins)],
+goForm: L('หาบทของคืนนี้', 'Find my lesson'), priv: L('เก็บในเครื่องนี้เท่านั้น', 'Stays on this device'),
+start: () => { this.sfx('tap'); setFr({ step: 'load', name: nm }); setTimeout(() => { if (this.state.fr && this.state.fr.step === 'load') this.setState({ fr: Object.assign({}, this.state.fr, { step: 'res' }) }); }, 3000); },
+skip: () => setFr({ step: 'res' }),
+c1: (nm ? nm + L(' กำลังอ่านแผนของเธออยู่…', ', reading your plan…') : L('กำลังอ่านแผนของเธอ…', 'Reading your plan…')), c2: L('เลือกบทที่เหมาะกับเวลาของเธอ…', 'Matching lessons to your time…'), c3: L('จัดเส้นทางเสร็จแล้ว', 'Route ready'),
+resK: L('บทที่ควรไปต่อคืนนี้', 'Your lesson tonight'), resT: pickC ? (pickC.prov + ' · ' + pickC.name) : '', resTip: tip,
+plan: L(mins + ' นาที/วัน · ประมาณ ' + perWk + ' บท/สัปดาห์ · จบเส้นทางใน ~' + wks + ' สัปดาห์', mins + ' min/day · about ' + perWk + ' lessons/week · route done in ~' + wks + ' weeks'),
+goL: L('ไปเรียนเลย', 'Start now'), go: cont.go, again: () => setFr({ step: 'form' }), againL: L('เริ่มใหม่', 'Start over')
+};
+} catch (e) { try { console.error('fr', e); } catch (_) {} return { isForm: false, isLoad: false, isRes: false }; }
+})();
 const homeNews = subjectIds.map((id) => ({
 subject: id === 'social' ? (en ? 'Social Studies' : 'สังคมศึกษา') : 'English',
 cat: DAYS[0][id].cat,
@@ -8824,6 +8884,7 @@ xp: xp,
 coins: this.state.learn.coins,
 streak: streak,
 cont: cont,
+fr: fr,
 ringOffset: String(314.16 * (1 - pct)),
 thBtn: segBtn(!en),
 enBtn: segBtn(en),
