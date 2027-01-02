@@ -984,7 +984,7 @@ a.acr{text-decoration:none}
 .acd-back{min-height:34px!important;padding:0 14px!important;font-size:14px!important}.hjump button{min-height:34px!important;padding:0 12px!important;font-size:13px!important}.hjump button svg{opacity:.9}
 .mfhero{position:relative}.mfhero::before{content:'';position:absolute;z-index:-1;left:50%;top:-40px;width:130%;height:300px;transform:translateX(-50%);background:radial-gradient(ellipse 45% 60% at 30% 50%,rgba(255,107,214,.38),transparent 70%),radial-gradient(ellipse 45% 60% at 70% 45%,rgba(80,200,255,.34),transparent 70%),radial-gradient(ellipse 40% 50% at 50% 60%,rgba(140,110,255,.4),transparent 70%);filter:blur(26px);animation:mfAur 9s ease-in-out infinite alternate;pointer-events:none}
 @keyframes mfAur{from{opacity:.65;transform:translateX(-50%) scale(1)}to{opacity:1;transform:translateX(-46%) scale(1.12)}}
-[data-tab] h1.mft,.mft{text-shadow:none!important;background:linear-gradient(100deg,#fff 0%,#bfe3ff 25%,#ffd1f3 50%,#fff3b8 75%,#fff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:mfShine 6s linear infinite;filter:drop-shadow(0 0 22px rgba(120,170,255,.55))}
+[data-tab] h1.mft,.mft{text-shadow:none!important;background:none!important;color:#fff!important;animation:none!important}
 @keyframes mfShine{from{background-position:0 0}to{background-position:240% 0}}
 .mfn{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(255,210,74,.12);border:1px solid rgba(255,210,74,.45);color:#FFE08A;font:700 14px 'Anuphan',sans-serif;box-shadow:0 0 24px rgba(255,210,74,.25)}
 .mfn i{font-style:normal;animation:mfTw 1.8s ease-in-out infinite}
@@ -2342,7 +2342,7 @@ svg.wander[width="64"]{width:40px!important;height:40px!important;align-self:fle
 <div style="position:relative;z-index:3;max-width:760px;margin:0 auto;box-sizing:border-box;padding:64px 20px 300px;display:flex;flex-direction:column;gap:22px">
 <div class="rise mfhero" style="display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center">
 <div style="font-family:'Anuphan',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.02em;text-transform:uppercase;color:#9fc4ff">{{mf.kicker}}</div>
-<h1 class="mft" style="margin:0;font-family:var(--f-disp);font-weight:800;font-size:56px;line-height:1.3;text-wrap:balance;color:#fff">{{mf.title}}</h1><div class="mfn"><i aria-hidden="true">✨</i>{{mf.nText}}</div>
+<h1 class="mft" style="margin:0;font-family:var(--f-disp);font-weight:800;font-size:56px;line-height:1.3;text-wrap:balance;color:#fff">{{mf.title}}</h1><div class="mfn"><i aria-hidden="true">•</i>{{mf.nText}}</div>
 <p style="margin:0;color:rgba(235,240,255,0.82);max-width:520px">{{mf.sub}}</p>
 </div>
 
@@ -4040,12 +4040,12 @@ Object.assign(out, {
 runNo: L('ข้อ ', 'Q ') + (run.i + 1) + ' / ' + run.items.length, runBar: 'height:100%;border-radius:999px;background:linear-gradient(90deg,#ff5d6c,#ffb84a);transition:width .4s;width:' + Math.round((run.i + (ans ? 1 : 0)) / run.items.length * 100) + '%',
 rSrc: it.src, rq: it.q, rctx: it.ctx, hasRctx: !!it.ctx,
 ropts: it.opts.map((lb, i) => { let bg = 'rgba(255,255,255,0.06)', bd = 'rgba(255,255,255,0.16)'; if (ans) { if (i === it.ai) { bg = 'rgba(61,220,151,0.18)'; bd = '#3DDC97'; } else if (i === run.picked) { bg = 'rgba(255,93,108,0.18)'; bd = '#ff5d6c'; } } return { letter: String.fromCharCode(65 + i), label: lb, style: 'cursor:' + (ans ? 'default' : 'pointer') + ';text-align:left;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:16px;color:var(--text);font-size:16px;background:' + bg + ';border:1px solid ' + bd, pick: () => { if (this.state.rvRun.picked !== null) return; const r = this.state.rvRun; const itx = r.items[r.i]; const good = i === itx.ai; this.sfx(good ? 'ok' : 'bad'); const g = this.rvGrade(itx.id, good); const nl = lab(g.key); this.setState({ rvRun: Object.assign({}, r, { picked: i, right: r.right + (good ? 1 : 0), nextLab: nl, res: r.res.concat([{ q: itx.q, ok: good, next: nl }]) }) }); } }; }),
-answered: ans, rOk: ok, rFb: ok ? L('ถูกต้อง!', 'Correct!') : L('ยังไม่ใช่ ดูคำตอบด้านล่าง', 'Not yet. See the answer below.'), rFbCls: 'rvfb ' + (ok ? 'rvfb-ok' : 'rvfb-bad'),
+answered: ans, rOk: ok, rFb: ok ? L('ถูกต้อง', 'Correct!') : L('ยังไม่ใช่ ดูคำตอบด้านล่าง', 'Not yet. See the answer below.'), rFbCls: 'rvfb ' + (ok ? 'rvfb-ok' : 'rvfb-bad'),
 rWhy: it.why, hasRWhy: !!it.why, rNextInfo: L('จะกลับมาถามอีก: ', 'Comes back: ') + run.nextLab,
 rNextLabel: run.i + 1 < run.items.length ? L('ข้อต่อไป →', 'Next →') : L('ดูผลลัพธ์', 'See results'),
 rNext: () => { this.sfx('tap'); const r = this.state.rvRun; if (r.i + 1 < r.items.length) this.setState({ rvRun: Object.assign({}, r, { i: r.i + 1, picked: null }) }); else this.setState({ rvRun: Object.assign({}, r, { done: true }) }); try { window.scrollTo({ top: 0 }); } catch (e) {} },
 rQuit: () => { this.sfx('tap'); this.setState({ rvRun: null }); }, rQuitLabel: L('ออก', 'Quit'),
-resScore: run.right + ' / ' + run.items.length, resTitle: run.right === run.items.length ? L('เต็มทุกข้อ!', 'Perfect!') : run.right >= run.items.length / 2 ? L('ไปได้สวย', 'Nice work') : L('ไม่เป็นไร เดี๋ยวทวนอีกที', 'No worries, we will revisit'),
+resScore: run.right + ' / ' + run.items.length, resTitle: run.right === run.items.length ? L('เต็มทุกข้อ', 'Perfect!') : run.right >= run.items.length / 2 ? L('ไปได้สวย', 'Nice work') : L('ไม่เป็นไร เดี๋ยวทวนอีกที', 'No worries, we will revisit'),
 resSub: L('ข้อที่ถูกจะค่อย ๆ ห่างออกไป ข้อที่ผิดจะกลับมาพรุ่งนี้', 'Correct ones space out; wrong ones return tomorrow.'),
 resList: run.res.map((x) => ({ q: x.q, mark: x.ok ? '✓' : '✕', cls: 'rvr ' + (x.ok ? 'rvr-ok' : 'rvr-bad'), next: L('กลับมา: ', 'Back: ') + x.next })),
 resBack: () => { this.sfx('tap'); this.setState({ rvRun: null }); }, resBackLabel: L('กลับไปที่สมุด', 'Back to the book')
@@ -4494,7 +4494,7 @@ const prev = mf.text.trim();
 return {
 stars: sc.stars, lights: sc.lights,
 nText: (() => { let n = 0; try { n = parseInt(localStorage.getItem('stn_manifest_n') || '0', 10) || 0; } catch (x) {} return n ? L('ส่งขึ้นดาวแล้ว ' + n + ' ดวง', n + (n === 1 ? ' wish sent to the stars' : ' wishes sent to the stars')) : L('ดวงดาวรอคำขอแรกของคุณอยู่', 'The stars are waiting for your first wish'); })(),
-ideas: (en ? ['I will focus and finish tonight\'s lesson', 'I will remember everything I study', 'I will sleep well and wake up fresh', 'I will do great on my exam'] : ['คืนนี้ฉันจะโฟกัสอ่านจนจบบท', 'ฉันจะจำสิ่งที่อ่านได้ทั้งหมด', 'ขอให้หลับสบายและตื่นมาสดชื่น', 'ขอให้สอบได้ดีเกินคาด']).map((t) => ({ t: '✦ ' + t, pick: () => { this.sfx('tap'); const cur = this.state.mf.text.trim(); setM({ text: this.mfLimit(cur ? cur + ' ' + t : t), launched: false }); } })),
+ideas: (en ? ['I will focus and finish tonight\'s lesson', 'I will remember everything I study', 'I will sleep well and wake up fresh', 'I will do great on my exam'] : ['คืนนี้ฉันจะโฟกัสอ่านจนจบบท', 'ฉันจะจำสิ่งที่อ่านได้ทั้งหมด', 'ขอให้หลับสบายและตื่นมาสดชื่น', 'ขอให้สอบได้ดีเกินคาด']).map((t) => ({ t: t, pick: () => { this.sfx('tap'); const cur = this.state.mf.text.trim(); setM({ text: this.mfLimit(cur ? cur + ' ' + t : t), launched: false }); } })),
 sparks: Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2, r = 90 + (i % 3) * 50, c = ['#ffd24a', '#ff6bd6', '#6bd5ff', '#9b7bff', '#3DDC97'][i % 5]; return { style: '--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;background:' + c + ';box-shadow:0 0 12px ' + c }; }),
 sendCls: empty ? '' : 'mfgo',
 kicker: L('คืนนี้ · ถึงจักรวาล', 'Tonight · to the universe'),
@@ -5209,11 +5209,11 @@ const isDon = w.kind === 'donate', gift = Math.floor((w.amt || 0) / 10);
 const subs = { 20: L('ลองดูก่อน', 'Try it'), 50: L('Plus 30 วัน ได้เลย', 'Enough for Plus'), 100: L('ยอดนิยม', 'Most popular'), 300: L('คุ้มทั้งเทอม', 'Whole term') };
 const amts = [20, 50, 100, 300].map((a) => ({ label: baht(a), sub: subs[a], cls: w.amt === a ? 'wamt on' : 'wamt', pick: () => { this.sfx('tap'); setW({ amt: a, msg: '' }); } }));
 const items = [
-{ id: 'plus30', icon: '⭐', name: L('Plus 30 วัน', 'Plus · 30 days'), sub: L('ทุกจังหวัด/ประเทศฟรี · เหรียญรายวัน ×2', 'All provinces/countries free · double daily coins'), price: 59 },
-{ id: 'season', icon: '🎓', name: L('บัตรฤดูสอบ TCAS70', 'TCAS70 season pass'), sub: L('Plus ใช้ได้ถึง ' + fmtD(SEASON_END) + ' (วันสอบ A-Level)', 'Plus until ' + fmtD(SEASON_END) + ' (A-Level exam days)'), price: 199 },
+{ id: 'plus30', icon: '★', name: L('Plus 30 วัน', 'Plus · 30 days'), sub: L('ทุกจังหวัด/ประเทศฟรี · เหรียญรายวัน ×2', 'All provinces/countries free · double daily coins'), price: 59 },
+{ id: 'season', icon: '◈', name: L('บัตรฤดูสอบ TCAS70', 'TCAS70 season pass'), sub: L('Plus ใช้ได้ถึง ' + fmtD(SEASON_END) + ' (วันสอบ A-Level)', 'Plus until ' + fmtD(SEASON_END) + ' (A-Level exam days)'), price: 199 },
 { id: 'c50', icon: '', name: L('50 เหรียญ', '50 coins'), sub: L('ใช้ซื้อตั๋วบินเข้าจังหวัด', 'For province flights'), price: 19, coins: 50 },
-{ id: 'c150', icon: '💰', name: L('150 เหรียญ', '150 coins'), sub: L('ยอดนิยม', 'Popular'), price: 49, coins: 150 },
-{ id: 'c400', icon: '💎', name: L('400 เหรียญ', '400 coins'), sub: L('คุ้มสุด', 'Best value'), price: 99, coins: 400 }
+{ id: 'c150', icon: '◎', name: L('150 เหรียญ', '150 coins'), sub: L('ยอดนิยม', 'Popular'), price: 49, coins: 150 },
+{ id: 'c400', icon: '◆', name: L('400 เหรียญ', '400 coins'), sub: L('คุ้มสุด', 'Best value'), price: 99, coins: 400 }
 ].map((it) => ({ icon: it.icon, name: it.name, sub: it.sub, price: baht(it.price), cls: w.bal >= it.price ? 'wl-item' : 'wl-item wl-short',
 buy: () => {
 if (cl) { this.cloudBuy(it); return; }
@@ -5244,7 +5244,7 @@ return {
 title: isDon ? L('โดเนตให้ทีมพัฒนา', 'Donate to the team') : L('กระเป๋าเงิน', 'Wallet'),
 isDon: isDon, notDon: !isDon, donAmt: baht(w.amt || 0), donK: L('ยอดโดเนต', 'Donation'), donGift: L('ของขวัญ: ', 'Your gift: ') + gift + L(' เหรียญ', ' coins'), donThanks: L('ทุกบาทช่วยให้ทีมทำบทเรียนและโจทย์ใหม่ได้ต่อ ขอบคุณมากนะ', 'Every baht helps the team keep making lessons and questions. Thank you!'), donSwitchL: L('เปลี่ยนเป็นเติมเงินเข้ากระเป๋า', 'Switch to a wallet top-up'), donSwitch: () => setW({ kind: '', step: '', msg: '' }),
 balLabel: L('เงินในบัญชี', 'Account balance'), bal: baht(w.bal || 0), coins: '' + (st.learn.coins || 0),
-proLine: pro ? (p.until ? L('⭐ Plus ถึง ', '⭐ Plus until ') + fmtD(p.until) : L('⭐ Plus เปิดอยู่', '⭐ Plus active')) : L('ยังไม่มี Plus', 'No Plus yet'),
+proLine: pro ? (p.until ? L('Plus ถึง ', 'Plus until ') + fmtD(p.until) : L('Plus เปิดอยู่', 'Plus active')) : L('ยังไม่มี Plus', 'No Plus yet'),
 proCls: pro ? 'wchip-pro' : 'wchip',
 canUse: !cloudOn || cl,
 tabs: tabs, tabTop: tab === 'top', tabShop: tab === 'shop', tabHist: tab === 'hist',
@@ -5282,7 +5282,7 @@ refLabel: L('รหัสอ้างอิง', 'Reference'), copyRefL: cp('ref
 payTips: L('โอนให้ตรงยอดนะ ถ้าแอปมีช่อง "บันทึกช่วยจำ" ใส่รหัสอ้างอิงด้วย ใช้มือถือเครื่องเดียวกัน? แคปหน้าจอ QR แล้วเลือกรูปในแอปธนาคาร', 'Pay the exact amount and put the reference in the memo if your app has one. Same phone? Screenshot the QR and open it in your banking app.'),
 toSlipL: L('โอนแล้ว ไปแนบสลิป →', 'Paid, attach the slip →'), toSlip: () => { this.sfx('tap'); setW({ step: 'slip', msg: '' }); },
 cancelLabel: L('ยกเลิกรายการนี้', 'Cancel this top-up'), cancel: () => { if (cl && w.ref) this.rpc('cancel_topup', { p_ref: w.ref }).then(() => this.cloudPull(), () => {}); setW({ step: '', ref: '', msg: '' }); },
-slipTitle: L('แนบสลิปการโอน', 'Attach your transfer slip'), reviewNote: L('🔎 ระบบและแอดมินจะตรวจสอบสลิปว่าเป็นของจริงและยอดตรงกัน กรุณารอสักครู่ (ปกติไม่เกิน 24 ชั่วโมง)', '🔎 Our system and an admin check that the slip is genuine and the amount matches. Please wait a moment (usually within 24 hours).'), statusChip: L('⏳ รอตรวจสอบสลิป', '⏳ Slip under review'), slipSubInline: L('โอนเสร็จแล้ว กดเลือกรูปสลิปจากเครื่องของคุณ (แคปหน้าจอจากแอปธนาคารก็ได้) แล้วกดส่งได้เลย', 'Paid? Pick the slip picture from your device (a bank-app screenshot works) and send it right here.'),
+slipTitle: L('แนบสลิปการโอน', 'Attach your transfer slip'), reviewNote: L('ระบบและแอดมินจะตรวจสอบสลิปว่าเป็นของจริงและยอดตรงกัน กรุณารอสักครู่ (ปกติไม่เกิน 24 ชั่วโมง)', 'Our system and an admin check that the slip is genuine and the amount matches. Please wait a moment (usually within 24 hours).'), statusChip: L('⏳ รอตรวจสอบสลิป', '⏳ Slip under review'), slipSubInline: L('โอนเสร็จแล้ว กดเลือกรูปสลิปจากเครื่องของคุณ (แคปหน้าจอจากแอปธนาคารก็ได้) แล้วกดส่งได้เลย', 'Paid? Pick the slip picture from your device (a bank-app screenshot works) and send it right here.'),
 slipSub: L('บันทึกสลิปจากแอปธนาคาร แล้วเลือกรูปนั้นตรงนี้ แอดมินจะตรวจและเติมเงินให้ภายใน 24 ชม.', 'Save the slip from your banking app and choose it here. An admin checks it and adds the money within 24 hours.'),
 dropCls: slip ? 'wdrop has' : 'wdrop', hasSlip: !!slip, noSlip: !slip, slipSrc: slip ? slip.url : '', slipAlt: L('สลิปที่เลือก', 'Chosen slip'),
 dropText: slip ? L('แตะเพื่อเปลี่ยนรูป', 'Tap to change the picture') : L('แตะเพื่อเลือกรูปสลิป', 'Tap to choose the slip picture'),
@@ -5368,13 +5368,13 @@ checkin: () => { const c = this.todayGet(); if (c.ci) return; this.sfx('ok'); th
 canClaim: done === 4 && !t.claimed,
 claimed: done === 4 && !!t.claimed,
 claimLabel: L('เข้าเส้นชัย รับโบนัส +' + allN + ' เหรียญ', 'Finish line bonus +' + allN + ' coins'),
-claimedText: L('เข้าเส้นชัยแล้ว! พรุ่งนี้ซิ่งต่อ 🌙', 'Checkered flag! Back tomorrow night 🌙'),
+claimedText: L('เข้าเส้นชัยแล้ว! พรุ่งนี้ต่อกันใหม่', 'Done for tonight. See you tomorrow'),
 claim: () => { const c = this.todayGet(); if (c.claimed) return; this.sfx('win'); this.setState({ today: Object.assign({}, c, { claimed: true }), learn: Object.assign({}, this.state.learn, { coins: (this.state.learn.coins || 0) + allN }) }); },
 pro: pro,
 noPro: !pro,
 proTitle: 'Study Night Plus',
 proPitch: L('ปลดล็อกทุกจังหวัดและประเทศฟรี เหรียญรายวันคูณ 2 และช่วยให้ทีมทำโจทย์ใหม่ทุกสัปดาห์', 'Every province and country free, double daily coins, and you help the team write new questions every week.'),
-proPerks: [L('🌏 เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', '🌏 Every province and country free, no coins'), L('เหรียญเช็กอินและโบนัสรายวัน ×2', ' Double check-in and daily bonus coins'), L('⭐ ป้าย PRO ข้างชื่อ', '⭐ PRO badge next to your coins'), L('💛 ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', '💛 Funds servers and new questions')].map((x) => ({ t: x })),
+proPerks: [L('เข้าทุกจังหวัด/ประเทศฟรี ไม่ใช้เหรียญ', 'Every province and country free, no coins'), L('เหรียญเช็กอินและโบนัสรายวัน ×2', ' Double check-in and daily bonus coins'), L('ป้าย PRO ข้างชื่อ', 'PRO badge next to your coins'), L('ช่วยค่าเซิร์ฟเวอร์และโจทย์ใหม่', 'Funds servers and new questions')].map((x) => ({ t: x })),
 proPrice: L('฿59 / 30 วัน', '฿59 / 30 days'),
 proCta: L('ดู Plus', 'See Plus'),
 proOpen: () => { this.sfx('tap'); this.setState({ topup: Object.assign({}, this.state.topup, { open: true }) }); },
@@ -7655,8 +7655,8 @@ const MON = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July'
 const gModeBtn = (on) => "cursor:pointer;font-family:'Anuphan',sans-serif;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;" + (on ? 'background:var(--a1);color:var(--onA);border:1px solid var(--a1)' : 'background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--line)');
 const gOrbit = st.gView === 'orbit';
 const gViews = [
-{ label: L('🌌 มองจากอวกาศ', '🌌 Space view'), on: gOrbit ? 'false' : 'true', style: gModeBtn(!gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'space' }); setTimeout(() => this.gDrawSoon(), 60); } },
-{ label: L('🛰️ มองจากวงโคจร', '🛰️ Orbit view'), on: gOrbit ? 'true' : 'false', style: gModeBtn(gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'orbit', lon: 124, lat: 14, spin: false }); setTimeout(() => this.gDrawSoon(), 60); } }];
+{ label: L('มองจากอวกาศ', 'Space view'), on: gOrbit ? 'false' : 'true', style: gModeBtn(!gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'space' }); setTimeout(() => this.gDrawSoon(), 60); } },
+{ label: L('มองจากวงโคจร', 'Orbit view'), on: gOrbit ? 'true' : 'false', style: gModeBtn(gOrbit), pick: () => { this.sfx('tap'); this.setState({ gView: 'orbit', lon: 124, lat: 14, spin: false }); setTimeout(() => this.gDrawSoon(), 60); } }];
 const gWrapCls = 'gwrap ' + (gOrbit ? 'gv-orbit' : 'gv-space') + (st.gZoom === 1 ? ' gzooming' : '');
 const gModes = [
 { label: L('ตามเวลาจริง', 'Live sunlight'), on: gLive ? 'true' : 'false', style: gModeBtn(gLive), pick: () => { this.sfx('tap'); this.setState({ gMode: 'live' }); } },
@@ -8019,12 +8019,12 @@ const mrz1 = pad('P<STN' + mrzName, 44);
 const mrz2 = pad('TSN' + String(100 + stampCount) + '<<' + 'NOUN<<' + (allDone ? 'CLEARED' : 'INTRANSIT'), 44);
 
 let say;
-if (view === 'globe') say = sel === 'thailand' ? L('ไทยเปิดแล้ว กดเข้าประเทศไทยได้เลย!', 'Thailand is open. Tap Enter Thailand!') : (sel ? L('ที่นี่ยังล็อกอยู่ ลองแตะประเทศไทยดูนะ', 'Still locked here. Try Thailand!') : L('สวัสดี! แตะประเทศบนลูกโลกได้เลย', 'Hi! Tap any country on the globe.'));
+if (view === 'globe') say = sel === 'thailand' ? L('ไทยเปิดแล้ว กดเข้าประเทศไทยได้เลย', 'Thailand is open. Tap Enter Thailand!') : (sel ? L('ที่นี่ยังล็อกอยู่ ลองแตะประเทศไทยดูนะ', 'Still locked here. Try Thailand!') : L('สวัสดี! แตะประเทศบนลูกโลกได้เลย', 'Hi! Tap any country on the globe.'));
 else if (view === 'country') say = lr.warn ? L('ผ่านด่านเมืองแรกก่อนนะ เดี๋ยวช่วยเอง', 'Clear the first city first. You can do it!') : L('เลือกเมืองที่อยากไปก่อนเลย', 'Pick a city to visit first.');
 else if (view === 'intro') say = L('ขึ้นเครื่องกัน! ดูสิว่าเมืองนี้มีอะไร', 'All aboard! See what this city has.');
 else if (view === 'lesson') say = L('ค่อย ๆ อ่านทีละขั้น ไม่ต้องรีบ', 'Take it one step at a time.');
-else if (view === 'check') say = picked === null ? L('ลองดูนะ เธอทำได้!', 'Give it a try, you can do it!') : (picked === q.a ? L('เก่งมาก! ถูกต้อง', 'Great job! Correct.') : L('ไม่เป็นไร อ่านคำอธิบายนะ', 'No worries, read the explanation.'));
-else if (view === 'result') say = pass ? L('ได้ตราประทับแล้ว ยินดีด้วย!', 'You earned a stamp. Congrats!') : L('เกือบแล้ว ลองอีกทีนะ', 'So close. Try again!');
+else if (view === 'check') say = picked === null ? L('ลองดูนะ เธอทำได้', 'Give it a try, you can do it!') : (picked === q.a ? L('เก่งมาก! ถูกต้อง', 'Great job! Correct.') : L('ไม่เป็นไร อ่านคำอธิบายนะ', 'No worries, read the explanation.'));
+else if (view === 'result') say = pass ? L('ได้ตราประทับแล้ว ยินดีด้วย', 'You earned a stamp. Congrats!') : L('เกือบแล้ว ลองอีกทีนะ', 'So close. Try again!');
 else say = L('นี่คือพาสปอร์ตของเธอ', 'This is your passport.');
 const confetti = [];
 if (view === 'result' && pass) {
@@ -8314,7 +8314,7 @@ donate: 'โดเนต',
 roundOf: 'รอบที่',
 next: 'รอบถัดไป',
 seeResult: 'ดูผลสรุป',
-okText: 'ถูกต้อง!',
+okText: 'ถูกต้อง',
 noText: 'ครั้งนี้ยังไม่ผ่าน ใช้หัวใจไป 1 ดวง ไม่เป็นไร ลองต่อได้เลย',
 typeHere: 'พิมพ์คำตอบที่นี่',
 submit: 'ส่งคำตอบ',
@@ -8469,7 +8469,7 @@ const m = homeMeta[n.id] || ['', ''];
 return { d: n.d, cls: n.id === 'manifest' ? 'cosmic' : '', name: t.navFull[i], sum: m[0], stat: m[1] + ' →', isManifest: n.id === 'manifest', isContent: n.id === 'content', isMission: n.id === 'mission', isSupport: n.id === 'support', isAccount: n.id === 'account', go: () => { this.sfx('tap'); this.setState({ tab: n.id }); } };
 })
 };
-const packs = [[50, '', LU('เริ่มต้น', 'Starter'), '฿19'], [150, '💰', LU('ยอดนิยม', 'Popular'), '฿49'], [400, '💎', LU('คุ้มสุด', 'Best value'), '฿99']];
+const packs = [[50, '', LU('เริ่มต้น', 'Starter'), '฿19'], [150, '◎', LU('ยอดนิยม', 'Popular'), '฿49'], [400, '◆', LU('คุ้มสุด', 'Best value'), '฿99']];
 const tp = {
 open: !!this.state.topup.open,
 title: LU('เติมเหรียญ', 'Top up coins'), openLabel: LU('เติมเหรียญ', 'Top up coins'), closeLabel: LU('ปิด', 'Close'),
@@ -8602,7 +8602,7 @@ style: optStyle(st.bg, st.bd),
 badgeStyle: badgeBase + st.badge
 };
 });
-const feedback = correct ? (en ? 'Correct! +20 XP' : 'ถูกต้อง! +20 XP') : (en ? 'Not quite. See the correct answer and reason below.' : 'ยังไม่ใช่ ดูคำตอบที่ถูกและเหตุผลด้านล่าง');
+const feedback = correct ? (en ? 'Correct! +20 XP' : 'ถูกต้อง +20 XP') : (en ? 'Not quite. See the correct answer and reason below.' : 'ยังไม่ใช่ ดูคำตอบที่ถูกและเหตุผลด้านล่าง');
 const feedbackStyle = 'border-radius:16px;padding:14px 18px;font-weight:600;color:var(--text);border:1px solid ' + (correct ? GOOD.bd : BAD.bd) + ';background:' + (correct ? GOOD.bg : BAD.bg);
 const qlist = QL(dayIdx, subject);
 const rvTrap = c.steps && c.steps.length ? c.steps[c.steps.length - 1] : null;
@@ -8645,7 +8645,7 @@ trapTitle: rvTrap ? rvTrap.title : '', trap: rvTrap ? rvTrap.text : '', hasTrap:
 goKicker: rvLesson ? (en ? 'Study this next' : 'ไปเรียนต่อที่') : (en ? 'Go back to the passage' : 'ย้อนไปอ่านบทความ'),
 goTitle: rvLesson ? rvLesson.title : (en ? 'Re-read the passage and the reading tips' : 'อ่านบทความอีกรอบ พร้อมวิธีคิด'),
 goSub: rvLesson ? rvLesson.sub : (en ? 'The answer is in the text: find the sentence that supports it' : 'คำตอบอยู่ในบทความ ลองหาประโยคที่รองรับคำตอบ'),
-goIcon: rvLesson ? '🌏' : '📖',
+goIcon: '→',
 go: rvLesson ? rvLesson.go : () => { this.sfx('tap'); this.rdTabGo('read'); setTimeout(() => { try { const a = document.querySelector('.rd-art .rd-tips') || document.querySelector('[data-rd]'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }, 60); },
 feedback: ok ? (en ? 'Nice one, that is correct! +20 XP' : 'ถูกต้อง เก่งมาก! +20 XP') : (en ? 'Almost there! Have a look at the reason below.' : 'เกือบแล้ว! ลองดูเหตุผลด้านล่างนะ'),
 feedbackStyle: 'border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--text);border:1px solid ' + (ok ? GOOD.bd : BAD.bd) + ';background:' + (ok ? GOOD.bg : BAD.bg),
